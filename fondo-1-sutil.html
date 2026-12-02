@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moment Tickets — Fondo 1: Opacidad Sutil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit (Bold/ExtraBold para títulos) & Plus Jakarta Sans (Light/Regular para general) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Rounded (Material Design 3) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,-50..200" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Outfit"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Material Design 3 Tonal Palette — Purple & White dominant
+                        'md-primary': '#6D28D9',
+                        'md-primary-hover': '#5B21B6',
+                        'md-on-primary': '#FFFFFF',
+                        'md-primary-container': '#EDE9FE',
+                        'md-on-primary-container': '#2E1065',
+                        'md-secondary': '#645478',
+                        'md-secondary-container': '#F3EFF7',
+                        'md-on-secondary-container': '#2E1065',
+                        'md-surface': '#FFFFFF',
+                        'md-surface-lowest': '#FCF9FE',
+                        'md-surface-low': '#F7F2FA',
+                        'md-surface-container': '#F1EBF6',
+                        'md-surface-high': '#EAE2F2',
+                        'md-on-surface': '#1D1426',
+                        'md-on-surface-variant': '#625670',
+                        'md-outline': '#D9CEE6',
+                        'md-outline-variant': '#EBE3F3',
+                        // Semantic accents (10% max)
+                        'md-amber-container': '#FEF3C7',
+                        'md-on-amber': '#92400E',
+                        'md-emerald-container': '#D1FAE5',
+                        'md-on-emerald': '#065F46',
+                        'md-error-container': '#FEE2E2',
+                        'md-on-error': '#B91C1C',
+                    },
+                    boxShadow: {
+                        // Material Design 3 Elevation levels
+                        'm3-1': '0 1px 2px rgba(46, 16, 101, 0.08), 0 1px 3px 1px rgba(46, 16, 101, 0.05)',
+                        'm3-2': '0 2px 6px 2px rgba(46, 16, 101, 0.07), 0 1px 2px rgba(46, 16, 101, 0.08)',
+                        'm3-3': '0 6px 16px 2px rgba(46, 16, 101, 0.10), 0 2px 6px rgba(46, 16, 101, 0.06)',
+                        'm3-4': '0 12px 28px 4px rgba(46, 16, 101, 0.14), 0 4px 10px rgba(46, 16, 101, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #EBE3F5;
+            color: #1D1426;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* M3 State Layer subtle ripple-like interaction */
+        .m3-state {
+            position: relative;
+            overflow: hidden;
+        }
+        .m3-state::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: currentColor;
+            opacity: 0;
+            transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+            pointer-events: none;
+        }
+        .m3-state:hover::after { opacity: 0.07; }
+        .m3-state:active::after { opacity: 0.13; }
+
+        /* M3 Primary Tab Active Indicator */
+        .m3-tab {
+            position: relative;
+        }
+        .m3-tab::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            right: 12px;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+            background-color: transparent;
+            transition: background-color 200ms ease, transform 200ms ease;
+        }
+        .m3-tab.active::before {
+            background-color: #6D28D9;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Fondo dinámico morado y blanco (ondas fluidas + aurora + profundidad central) */
+        .m3-dynamic-canvas {
+            background:
+                radial-gradient(circle at 8% 18%, rgba(109, 40, 217, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 92% 28%, rgba(255, 255, 255, 0.92) 0%, transparent 38%),
+                radial-gradient(circle at 88% 76%, rgba(124, 58, 237, 0.11) 0%, transparent 44%),
+                radial-gradient(circle at 10% 82%, rgba(255, 255, 255, 0.85) 0%, transparent 40%),
+                linear-gradient(135deg, #F4EFFB 0%, #FCF9FE 38%, #F3ECFA 72%, #ECE3F8 100%);
+        }
+
+        @keyframes waveDriftA {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-24px, 18px, 0) scale(1.04); }
+        }
+        @keyframes waveDriftB {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(26px, -20px, 0) scale(1.05); }
+        }
+        @keyframes auroraPulse {
+            0%, 100% { opacity: 0.55; transform: translate3d(0, 0, 0); }
+            50% { opacity: 0.9; transform: translate3d(0, -18px, 0); }
+        }
+
+        .animate-wave-a { animation: waveDriftA 18s ease-in-out infinite; }
+        .animate-wave-b { animation: waveDriftB 22s ease-in-out infinite; }
+        .animate-aurora { animation: auroraPulse 14s ease-in-out infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-wave-a, .animate-wave-b, .animate-aurora { animation: none; }
+        }
+
+        .m3-lateral-vignette {
+            background: linear-gradient(
+                to right,
+                rgba(46, 16, 101, 0.08) 0%,
+                rgba(109, 40, 217, 0.03) 12%,
+                rgba(109, 40, 217, 0) 24%,
+                rgba(109, 40, 217, 0) 76%,
+                rgba(109, 40, 217, 0.03) 88%,
+                rgba(46, 16, 101, 0.08) 100%
+            );
+        }
+
+        .m3-center-stage {
+            box-shadow:
+                0 0 0 1px rgba(109, 40, 217, 0.10),
+                -28px 0 56px -16px rgba(46, 16, 101, 0.08),
+                28px 0 56px -16px rgba(46, 16, 101, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-md-primary-container selection:text-md-on-primary-container relative">
+
+    <!-- CAPA DE FONDO DINÁMICO MORADO & BLANCO (Ondas topográficas/acústicas fluidas + profundidad) -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden m3-dynamic-canvas">
+        <!-- Bandas fluidas SVG animadas en morado y blanco -->
+        <svg class="absolute -inset-12 w-[calc(100%+6rem)] h-[calc(100%+6rem)] animate-wave-a opacity-45" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+                <linearGradient id="ribbonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.24"/>
+                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.22"/>
+                </linearGradient>
+                <linearGradient id="ribbonWhite" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                    <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+                </linearGradient>
+            </defs>
+            <path d="M-120 180 C 140 60, 260 320, 520 210 C 780 100, 960 360, 1260 220 C 1450 130, 1580 260, 1740 160" stroke="url(#ribbonWhite)" stroke-width="58" stroke-linecap="round"/>
+            <path d="M-140 430 C 110 310, 280 560, 560 440 C 840 320, 1020 580, 1320 430 C 1500 340, 1620 460, 1760 380" stroke="url(#ribbonPurple)" stroke-width="44" stroke-linecap="round"/>
+            <path d="M-100 760 C 180 620, 340 880, 620 740 C 900 600, 1080 860, 1380 710 C 1540 630, 1660 740, 1780 670" stroke="url(#ribbonWhite)" stroke-width="66" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Segunda capa de líneas acústicas finas en contramovimiento -->
+        <svg class="absolute -inset-12 w-[calc(100%+6rem)] h-[calc(100%+6rem)] animate-wave-b opacity-35" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-80 260 Q 180 120, 420 270 T 940 240 T 1480 290 T 1740 220" stroke="#6D28D9" stroke-opacity="0.22" stroke-width="2"/>
+            <path d="M-80 295 Q 180 155, 420 305 T 940 275 T 1480 325 T 1740 255" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+            <path d="M-80 330 Q 180 190, 420 340 T 940 310 T 1480 360 T 1740 290" stroke="#6D28D9" stroke-opacity="0.16" stroke-width="1.5"/>
+
+            <path d="M-80 620 Q 210 760, 480 610 T 1020 650 T 1520 590 T 1760 660" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2.5"/>
+            <path d="M-80 655 Q 210 795, 480 645 T 1020 685 T 1520 625 T 1760 695" stroke="#5B21B6" stroke-opacity="0.20" stroke-width="2"/>
+            <path d="M-80 690 Q 210 830, 480 680 T 1020 720 T 1520 660 T 1760 730" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Destellos de aurora morado/blanco en los laterales -->
+        <div class="absolute -left-24 top-20 w-96 h-96 rounded-full bg-md-primary/8 blur-3xl animate-aurora"></div>
+        <div class="absolute -right-20 top-[26%] w-80 h-80 rounded-full bg-white/80 blur-3xl animate-aurora"></div>
+        <div class="absolute -right-24 bottom-20 w-96 h-96 rounded-full bg-md-primary/10 blur-3xl animate-aurora"></div>
+
+        <!-- Viñeta lateral de profundidad -->
+        <div class="absolute inset-0 m3-lateral-vignette"></div>
+    </div>
+
+    <!-- M3 TOP APP BAR -->
+    <header class="sticky top-0 z-30 bg-md-surface/95 backdrop-blur-md border-b border-md-outline-variant shadow-m3-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-18 py-3 flex items-center justify-between gap-4">
+                
+                <!-- Brand + City Selector -->
+                <div class="flex items-center gap-4 shrink-0">
+                    <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-lg bg-md-primary text-md-on-primary flex items-center justify-center shadow-m3-1 group-hover:bg-md-primary-hover transition-colors">
+                            <span class="material-symbols-rounded text-[22px]">confirmation_number</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-display font-extrabold text-xl tracking-tight leading-none text-md-primary">moment</span>
+                            <span class="text-[10px] font-medium uppercase tracking-widest text-md-on-surface-variant mt-0.5">tickets & turismo</span>
+                        </div>
+                    </a>
+
+                    <div class="h-6 w-px bg-md-outline-variant hidden lg:block"></div>
+
+                    <!-- M3 Outlined City Select (sin pill) -->
+                    <div class="relative hidden lg:flex items-center">
+                        <span class="material-symbols-rounded text-md-primary text-[18px] absolute left-3 pointer-events-none">location_on</span>
+                        <select id="cityFilterHeader" onchange="syncCityFilter(this.value)" class="appearance-none bg-md-surface-low hover:bg-md-surface-container border border-md-outline-variant rounded-lg pl-9 pr-8 py-2 text-sm font-medium text-md-on-surface focus:outline-none focus:border-md-primary focus:ring-1 focus:ring-md-primary transition-colors cursor-pointer">
+                            <option value="Todas">Todo Chile</option>
+                            <option value="Santiago">Santiago (RM)</option>
+                            <option value="Valparaíso">Valparaíso</option>
+                            <option value="Puerto Varas">Puerto Varas</option>
+                            <option value="San Pedro de Atacama">Atacama</option>
+                        </select>
+                        <span class="material-symbols-rounded text-md-on-surface-variant text-[18px] absolute right-2 pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+
+                <!-- M3 Search Field (rectangular 8px radius) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-2">
+                    <div class="relative w-full">
+                        <span class="material-symbols-rounded text-md-on-surface-variant text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Busca eventos, artistas, tours o recintos..."
+                            class="w-full h-11 bg-md-surface-low border border-md-outline-variant rounded-lg pl-11 pr-4 text-sm font-light text-md-on-surface placeholder:text-md-on-surface-variant focus:bg-md-surface focus:outline-none focus:border-md-primary focus:ring-2 focus:ring-md-primary/15 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- M3 Actions -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <nav class="hidden xl:flex items-center gap-5 mr-2 text-sm font-medium text-md-on-surface-variant">
+                        <a href="#cartelera" class="text-md-primary font-semibold">Cartelera</a>
+                        <a href="#fin-de-semana" class="hover:text-md-on-surface transition-colors">Este Finde</a>
+                        <a href="#destinos" class="hover:text-md-on-surface transition-colors">Turismo</a>
+                    </nav>
+
+                    <button
+                        onclick="toggleFavoritesFilter()"
+                        id="favFilterBtn"
+                        title="Eventos guardados"
+                        class="m3-state h-10 px-3 rounded-lg bg-md-surface-low border border-md-outline-variant text-md-on-surface flex items-center gap-1.5 text-sm font-medium cursor-pointer"
+                    >
+                        <span class="material-symbols-rounded text-[19px] text-md-primary">favorite</span>
+                        <span id="favCountBadge" class="text-xs font-semibold">0</span>
+                    </button>
+
+                    <button
+                        onclick="openWalletDrawer()"
+                        class="m3-state h-10 px-4 rounded-lg bg-md-primary-container text-md-on-primary-container flex items-center gap-2 text-sm font-semibold cursor-pointer shadow-m3-1"
+                    >
+                        <span class="material-symbols-rounded text-[19px] text-md-primary">qr_code_2</span>
+                        <span class="hidden sm:inline">Mis entradas</span>
+                        <span id="myTicketsBadge" class="bg-md-primary text-md-on-primary text-xs font-bold px-1.5 py-0.5 rounded-sm min-w-[20px] text-center">1</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <span class="material-symbols-rounded text-md-on-surface-variant text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                    <input
+                        type="text"
+                        id="searchInputMobile"
+                        placeholder="Busca conciertos, fiestas o tours..."
+                        class="w-full h-10 bg-md-surface-low border border-md-outline-variant rounded-lg pl-10 pr-4 text-sm font-light focus:bg-md-surface focus:outline-none focus:border-md-primary"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-[1340px] mx-auto bg-md-surface-lowest m3-center-stage relative z-10">
+
+        <!-- 1. M3 HERO SHOWCASE CAROUSEL (Con imágenes de referencia de Stitch) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+            <div class="relative rounded-2xl bg-md-on-primary-container overflow-hidden shadow-m3-3 border border-md-outline-variant">
+                <div class="relative min-h-[450px] md:min-h-[500px] w-full flex flex-col justify-end p-6 md:p-12">
+                    <!-- Dynamic Background Image -->
+                    <div id="heroBgImage" class="absolute inset-0 bg-cover bg-center transition-all duration-700"></div>
+                    <!-- M3 Scrim -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1D1426]/95 via-[#2E1065]/55 to-black/20"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#1D1426]/85 via-[#2E1065]/35 to-transparent hidden md:block"></div>
+
+                    <!-- Hero Content -->
+                    <div class="relative z-10 max-w-2xl space-y-4 text-white">
+                        <!-- Rectangular Badges (Cero pills) -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="heroTagCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-primary text-white text-xs font-semibold uppercase tracking-wider">
+                                <span class="material-symbols-rounded text-[15px]">festival</span>
+                                Festival
+                            </span>
+                            <span id="heroTagStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-amber-container text-md-on-amber text-xs font-semibold">
+                                Últimas entradas · Fase 2
+                            </span>
+                        </div>
+
+                        <h1 id="heroTitle" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-white">
+                            NEON MATRIX FESTIVAL 2026
+                        </h1>
+
+                        <p id="heroSubtitle" class="text-sm sm:text-base font-light text-white/85 max-w-xl leading-relaxed">
+                            Producción inmersiva con 3 escenarios, visuales láser 360° y los referentes globales de la electrónica en vivo.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-light text-white/90">
+                            <span class="inline-flex items-center gap-1.5 text-md-primary-container font-medium">
+                                <span class="material-symbols-rounded text-[18px]">calendar_month</span>
+                                <span id="heroDate">Sáb 15 nov · 22:00 hrs</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="material-symbols-rounded text-[18px]">location_on</span>
+                                <span id="heroVenue">Espacio Riesco, Huechuraba</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 font-medium">
+                                <span class="material-symbols-rounded text-[18px]">confirmation_number</span>
+                                <span id="heroPrice">Desde $18.000 CLP</span>
+                            </span>
+                        </div>
+
+                        <!-- M3 Filled & Outlined Actions -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button id="heroCtaBtn" onclick="openBookingDrawer(HERO_SLIDES[activeHeroIndex].eventId)" class="m3-state h-12 px-7 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white font-display font-bold text-base shadow-m3-2 flex items-center gap-2 cursor-pointer transition-colors">
+                                <span class="material-symbols-rounded text-[20px]">bolt</span>
+                                <span>Asegurar Tickets</span>
+                            </button>
+                            <a href="#cartelera" class="m3-state h-12 px-5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/25 font-medium text-sm flex items-center gap-2 transition-colors">
+                                <span class="material-symbols-rounded text-[19px]">explore</span>
+                                <span>Ver cartelera completa</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- M3 Carousel Footer: Linear Progress + Thumbnails -->
+                    <div class="relative z-10 w-full mt-8 pt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/15">
+                        <div class="flex items-center gap-3 w-full md:w-64">
+                            <div class="h-1 flex-1 bg-white/25 overflow-hidden">
+                                <div id="heroProgressBar" class="h-full bg-white transition-all duration-500" style="width: 33.3%;"></div>
+                            </div>
+                            <span id="heroCounter" class="text-xs font-medium text-white/85">01 / 03</span>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
+                                <span class="material-symbols-rounded text-[20px]">arrow_back</span>
+                            </button>
+                            <div id="heroThumbs" class="flex items-center gap-2"></div>
+                            <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
+                                <span class="material-symbols-rounded text-[20px]">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. M3 PRIMARY TABS + CARTELERA DE EVENTOS -->
+        <section id="cartelera" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            
+            <!-- Header + Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-md-primary">Explora en vivo</span>
+                    <h2 class="font-display font-extrabold text-3xl text-md-on-surface mt-0.5">Cartelera de Eventos & Turismo</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="relative lg:hidden">
+                        <select id="cityFilterMobile" onchange="syncCityFilter(this.value)" class="appearance-none bg-md-surface border border-md-outline rounded-lg pl-3 pr-8 py-2 text-sm font-medium text-md-on-surface focus:outline-none focus:border-md-primary cursor-pointer">
+                            <option value="Todas">Todo Chile</option>
+                            <option value="Santiago">Santiago</option>
+                            <option value="Valparaíso">Valparaíso</option>
+                            <option value="Puerto Varas">Puerto Varas</option>
+                            <option value="San Pedro de Atacama">Atacama</option>
+                        </select>
+                        <span class="material-symbols-rounded text-md-on-surface-variant text-[18px] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+                    </div>
+
+                    <div class="relative">
+                        <span class="material-symbols-rounded text-md-primary text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">sort</span>
+                        <select id="sortFilter" class="appearance-none bg-md-surface border border-md-outline rounded-lg pl-9 pr-8 py-2 text-sm font-medium text-md-on-surface focus:outline-none focus:border-md-primary shadow-m3-1 cursor-pointer">
+                            <option value="featured">Destacados</option>
+                            <option value="price-asc">Precio: menor a mayor</option>
+                            <option value="price-desc">Precio: mayor a menor</option>
+                        </select>
+                        <span class="material-symbols-rounded text-md-on-surface-variant text-[18px] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M3 Primary Tabs Bar (Indicador inferior morado, cero pills) -->
+            <div id="categoryTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-md-outline-variant mb-7">
+                <button data-category="Todos" class="m3-tab active flex items-center gap-2 px-4 py-3 text-sm font-semibold text-md-primary whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">grid_view</span>
+                    Todos
+                </button>
+                <button data-category="Festival" class="m3-tab flex items-center gap-2 px-4 py-3 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">festival</span>
+                    Festivales
+                </button>
+                <button data-category="Concierto" class="m3-tab flex items-center gap-2 px-4 py-3 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">music_note</span>
+                    Conciertos
+                </button>
+                <button data-category="Fiesta" class="m3-tab flex items-center gap-2 px-4 py-3 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">nightlife</span>
+                    Fiesta & Club
+                </button>
+                <button data-category="Turismo" class="m3-tab flex items-center gap-2 px-4 py-3 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">explore</span>
+                    Turismo & Escapadas
+                </button>
+                <button data-category="Stand-up" class="m3-tab flex items-center gap-2 px-4 py-3 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface whitespace-nowrap cursor-pointer">
+                    <span class="material-symbols-rounded text-[18px]">theater_comedy</span>
+                    Stand-up & Cultura
+                </button>
+            </div>
+
+            <!-- Favorites Active Banner -->
+            <div id="favModeBanner" class="hidden mb-6 bg-md-primary-container text-md-on-primary-container rounded-xl px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                    <span class="material-symbols-rounded text-[19px] text-md-primary icon-filled">favorite</span>
+                    <span>Mostrando solo tus eventos guardados.</span>
+                </div>
+                <button onclick="toggleFavoritesFilter()" class="text-xs font-bold uppercase tracking-wider text-md-primary hover:underline cursor-pointer">Mostrar todos</button>
+            </div>
+
+            <!-- M3 Elevated Cards Grid -->
+            <div id="eventsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1">
+                <div class="w-14 h-14 bg-md-primary-container text-md-primary rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-rounded text-[28px]">search_off</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-md-on-surface mb-1">Sin resultados para tu búsqueda</h3>
+                <p class="text-sm font-light text-md-on-surface-variant max-w-md mx-auto mb-6">Prueba cambiando de ciudad o restableciendo las pestañas de categoría.</p>
+                <button onclick="resetFilters()" class="m3-state h-10 px-6 rounded-lg bg-md-primary text-white text-sm font-semibold cursor-pointer shadow-m3-1">
+                    Restablecer filtros
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. M3 BENTO SECTION: ESTE FIN DE SEMANA (Con fotos Stitch) -->
+        <section id="fin-de-semana" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex items-end justify-between mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-md-primary">Viernes a Domingo</span>
+                    <h2 class="font-display font-extrabold text-3xl text-md-on-surface mt-0.5">Destacados de este fin de semana</h2>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-md-surface border border-md-outline-variant text-xs font-medium text-md-on-surface-variant">
+                    <span class="material-symbols-rounded text-[16px] text-md-primary">event_available</span>
+                    Santiago y alrededores
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Feature Elevated Card -->
+                <article class="lg:col-span-7 group bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-2 hover:shadow-m3-3 transition-all overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-72 sm:h-80 overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6tC2hgCVMO_JwWu3lgneQ24sZAHr3rbJnUAut7Nf0l4wWXjYoqNztDJdSaLHzA9COnHroiqNI7bPXCVdT7YtUQ2yIfNqiGREIo-KzXDBlpd_zxfcJU5WKpaAZqsNO_wANkyX997YJHpLNjwj6sTM4srUW0MNQgsenK_REsdCG0OBe2_1xYsrUxfM2Z8olv9O4JJrelYLPR7WHBJgSP-5zsI8ao-r53ybN-KppzmBxNhuKy43KqsN2AA" alt="Sundance Sunset Open-Air" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1D1426]/75 via-transparent to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-sm bg-md-primary text-white text-xs font-semibold uppercase">Festival Al Aire Libre</span>
+                                <span class="px-2.5 py-1 rounded-sm bg-md-amber-container text-md-on-amber text-xs font-semibold">Preventa 1</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-2.5">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-md-primary">
+                                <span class="inline-flex items-center gap-1">
+                                    <span class="material-symbols-rounded text-[16px]">calendar_today</span>
+                                    Sáb 15 nov · 16:00 hrs
+                                </span>
+                                <span class="text-md-outline">•</span>
+                                <span class="text-md-on-surface-variant font-light">Club Hípico, Santiago Centro</span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-md-on-surface group-hover:text-md-primary transition-colors">
+                                Sundance Sunset Electronic Open-Air
+                            </h3>
+                            <p class="text-sm font-light text-md-on-surface-variant leading-relaxed">
+                                10 horas de música ininterrumpida con 2 escenarios simultáneos, patio de foodtrucks y barras de autor en los jardines centrales de Club Hípico.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-md-surface-low border-t border-md-outline-variant flex items-center justify-between">
+                        <div>
+                            <span class="block text-xs font-light text-md-on-surface-variant">Tickets limitados</span>
+                            <span class="font-display font-extrabold text-xl text-md-primary">Desde $15.000</span>
+                        </div>
+                        <button onclick="openBookingDrawer('evt-sundance')" class="m3-state h-11 px-6 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white font-display font-bold text-sm flex items-center gap-2 cursor-pointer shadow-m3-1">
+                            <span class="material-symbols-rounded text-[19px]">confirmation_number</span>
+                            Comprar entrada
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Right Column M3 Horizontal Cards -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                    <!-- Standup -->
+                    <article class="group bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 hover:shadow-m3-2 transition-all p-4 flex gap-4">
+                        <div class="w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-md-surface-container">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlEr1R2PA9K-2HsqzGuCjhEh5DtLiSoTk6dg-Hj4svZoCrzdFZ55ODgn4Luyy9xJROorDBObynhO2ct9fp0ILGi3txDnn95n4nnFrRM4GMep1-rsdOMKRryhNyJPmN5nxK4_NV2rXfyVM9zQ72Mh7lczaqpa8ox1RwQxPONNL-c8n2-woge2xkKweIX4sJgLUmQKvfo3CR6uHCwO5W11i5eP5ETTZNTuTXfQZalrX8deTSVk1v2bENTg" alt="Fabrizio Copano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex flex-col justify-between flex-1 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded-sm bg-md-primary-container text-md-on-primary-container text-[11px] font-semibold">Stand-Up</span>
+                                    <span class="text-xs font-light text-md-on-surface-variant">Dom 16 nov · 20:00</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-md-on-surface truncate group-hover:text-md-primary transition-colors">Fabrizio Copano: Solo en Santiago</h3>
+                                <p class="text-xs font-light text-md-on-surface-variant truncate">Teatro Nescafé de las Artes</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="font-display font-bold text-base text-md-primary">Desde $14.000</span>
+                                <button onclick="openBookingDrawer('evt-copano')" class="m3-state px-3.5 py-1.5 rounded-lg bg-md-surface-container hover:bg-md-primary hover:text-white text-md-on-surface text-xs font-semibold transition-colors cursor-pointer">
+                                    Ver asientos
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Urbano -->
+                    <article class="group bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 hover:shadow-m3-2 transition-all p-4 flex gap-4">
+                        <div class="w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-md-surface-container">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY4AO1r1Twz91fkS8LfbaF-84jacd8_mVgle_oPHV_iZy7vddr81VDPXKmmo-SpEwOP5DffguGzpgSUrBpYdu9AXbPxsafth-_64BSQAy3v30HYp9_G1m_aH1ecLtrZDIXQw4U91vDJlJuIrr5-gAksG1hPpe6hELy-pA4tXC7uniSDcLUJJe_34lyyJt-B7V-R7A0ZlPSUzOtLZvKiWnKeNJUHRf6SLJ2I8u1GJkI3LMZ89VG86iXsg" alt="Trap & NeoPerreo Fest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex flex-col justify-between flex-1 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded-sm bg-md-primary-container text-md-on-primary-container text-[11px] font-semibold">Urbano</span>
+                                    <span class="text-xs font-light text-md-on-surface-variant">Vie 14 nov · 22:00</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-md-on-surface truncate group-hover:text-md-primary transition-colors">Trap & NeoPerreo Fest Vol. 4</h3>
+                                <p class="text-xs font-light text-md-on-surface-variant truncate">Teatro Caupolicán, Santiago</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="font-display font-bold text-base text-md-primary">Desde $11.000</span>
+                                <button onclick="openBookingDrawer('evt-trap')" class="m3-state px-3.5 py-1.5 rounded-lg bg-md-surface-container hover:bg-md-primary hover:text-white text-md-on-surface text-xs font-semibold transition-colors cursor-pointer">
+                                    Ver tickets
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Festival Cerveza / Turismo Gastronómico -->
+                    <article class="group bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 hover:shadow-m3-2 transition-all p-4 flex gap-4">
+                        <div class="w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-md-surface-container">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb_xvQBBZl17pB_hrD3psulSACbFaqdmHOjbU4FVp_GdEptkqfWuHsG_NwXjQVt0_nR2d-yqUnwroutyUyDALBg3V25CQnzUjiUgxwPFjwTh1CGiRdQ8kLjmn_1d7PCn1QrLYVNvjkdl9kp2IVh3cyXGkEPL_PBieAGpyAn46hDCRZnN3jwWlUWZBLk0MYphnuRIUItAsSdUO-vjV62fYMj5chEVxI07LTdXRkVDOhj3Upnp6nYxCUsQ" alt="Festival Cerveza Artesanal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex flex-col justify-between flex-1 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded-sm bg-md-emerald-container text-md-on-emerald text-[11px] font-semibold">Turismo & Food</span>
+                                    <span class="text-xs font-light text-md-on-surface-variant">Sáb y Dom · 12:00</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-md-on-surface truncate group-hover:text-md-primary transition-colors">Ruta Cervecera & Food Park</h3>
+                                <p class="text-xs font-light text-md-on-surface-variant truncate">Parque Padre Hurtado, La Reina</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="font-display font-bold text-base text-md-primary">Desde $9.500</span>
+                                <button onclick="openBookingDrawer('evt-beer')" class="m3-state px-3.5 py-1.5 rounded-lg bg-md-surface-container hover:bg-md-primary hover:text-white text-md-on-surface text-xs font-semibold transition-colors cursor-pointer">
+                                    Reservar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN DE CONTRASTE M3 DARK SURFACE: DESTINOS & TURISMO -->
+        <section id="destinos" class="bg-md-on-primary-container text-white py-16 my-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-md-primary-container">Escapadas y escenas locales</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">Explora por destino</h2>
+                    </div>
+                    <p class="text-sm font-light text-white/75 max-w-md">
+                        Selecciona una ciudad para filtrar al instante conciertos, rutas gastronómicas y tours con fecha flexible.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <button onclick="filterByDestination('Santiago')" class="m3-state group text-left bg-white/8 hover:bg-md-primary border border-white/15 rounded-2xl p-6 transition-colors cursor-pointer flex flex-col justify-between min-h-[150px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-sm bg-white/15 text-xs font-medium text-md-primary-container">Región Metropolitana</span>
+                            <span class="material-symbols-rounded text-[20px] text-white/70 group-hover:text-white">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl">Santiago</h3>
+                            <p class="text-xs font-light text-white/75 mt-1">Festivales, clubes, stand-up y viñas cercanas</p>
+                        </div>
+                    </button>
+
+                    <button onclick="filterByDestination('Valparaíso')" class="m3-state group text-left bg-white/8 hover:bg-md-primary border border-white/15 rounded-2xl p-6 transition-colors cursor-pointer flex flex-col justify-between min-h-[150px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-sm bg-white/15 text-xs font-medium text-md-primary-container">Costa & Cerros</span>
+                            <span class="material-symbols-rounded text-[20px] text-white/70 group-hover:text-white">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl">Valparaíso</h3>
+                            <p class="text-xs font-light text-white/75 mt-1">Recorridos patrimoniales, música indie y miradores</p>
+                        </div>
+                    </button>
+
+                    <button onclick="filterByDestination('Puerto Varas')" class="m3-state group text-left bg-white/8 hover:bg-md-primary border border-white/15 rounded-2xl p-6 transition-colors cursor-pointer flex flex-col justify-between min-h-[150px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-sm bg-md-emerald-container/20 text-xs font-medium text-md-emerald-container">Sur & Lagos</span>
+                            <span class="material-symbols-rounded text-[20px] text-white/70 group-hover:text-white">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl">Puerto Varas</h3>
+                            <p class="text-xs font-light text-white/75 mt-1">Navegación, volcanes y excursiones guiadas</p>
+                        </div>
+                    </button>
+
+                    <button onclick="filterByDestination('San Pedro de Atacama')" class="m3-state group text-left bg-white/8 hover:bg-md-primary border border-white/15 rounded-2xl p-6 transition-colors cursor-pointer flex flex-col justify-between min-h-[150px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-sm bg-md-amber-container/20 text-xs font-medium text-md-amber-container">Norte & Desierto</span>
+                            <span class="material-symbols-rounded text-[20px] text-white/70 group-hover:text-white">arrow_outward</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl">Atacama</h3>
+                            <p class="text-xs font-light text-white/75 mt-1">Astroturismo, Valle de la Luna y salares</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COMUNIDAD & GARANTÍA M3 (Con retratos de Stitch) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-2 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-primary-container text-md-on-primary-container text-xs font-semibold uppercase">
+                        <span class="material-symbols-rounded text-[15px] text-md-primary">verified_user</span>
+                        Comunidad Moment
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-md-on-surface leading-tight">
+                        Más de 120.000 personas ya viven sus conciertos y viajes con QR verificado.
+                    </h2>
+                    <p class="text-sm sm:text-base font-light text-md-on-surface-variant leading-relaxed max-w-xl">
+                        Sin comisiones ocultas, respaldo inmediato en tu billetera digital y reprogramación flexible en experiencias turísticas.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <div class="flex -space-x-2.5">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8eeNDERNilFsOWKt_qNe9O-COA-PCrmgWDj9RF_wQwlUQLMoey5heOd0ANFpwupOYvJdMs2TZR1A2ypDXHEURvhdxmIg9bY1c1ezhLNWp37_16-5GjzRqQ83SnpUTKRNzhxS_Ql8BcbkzLZgL426L_yUdgT1uQoAPQ8bwkE1TMau5GIrd_7DDTEEuzRI87gEgPfuWkfMH5JVWAUdQGJNSav2VJwqPyyvhLMTJRx-d7rBmIiqy7vQ6jg" alt="Usuario 1" class="w-10 h-10 rounded-lg object-cover ring-2 ring-white">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwwW0pW2PIGphYhjP4mIgGAmDle01jo4JCHHmeo-WrmZJBmHGKgfiBkiq7oEaOJgIApOgamudzDq-86nnAwbN-snxgbUmBSwL2rGiZnob3AqQPYYAat9ile1mN2IVyBclb69j5wkxt9FJceqO7FjX6pzIrnMoJEeb0m-Lj0FrRFBpFto4kKOBq7XHhOJ6hWd1QxvEnE-Zm3A4dEsdF95WRpSwDl-djPhvTDDzyjZlNFDgpGeooYq3luQ" alt="Usuario 2" class="w-10 h-10 rounded-lg object-cover ring-2 ring-white">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJFrHI8wcwi7bh9blT2btbHC_6UeHstukn0OM08KYFCKu8vc-cy_Zbg3j8RZ4kgSjzs2u3DdfruLYBz8207G4dShMgqh7iwVSH00pOR4EkQ2idMjCWpduDa7EFsFvhEHD_4x47RSoylOVdTghH2_-T4OqangN6d8grTmj5SA3_E1HeJPabGHQCvAP-RBoNAcy_C56SZL5IehV8m56AqhSXg6A8KbYSFVvF4AadiJeTdXWcrZKXx6DdMA" alt="Usuario 3" class="w-10 h-10 rounded-lg object-cover ring-2 ring-white">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCyfUbdgelsRuZWATV0B8QwqDPr_5bOoqdoMc3Ickof_2Cz4mOUASQ_JIp-Wz5oNVc-LI4QPwnZ3FmOGUMOlTm524tN80-RN-WNeuIZTI2ZFQ56wXehc8pkRjhT4EPLu2WKjCars_dhOUGK9b-9Vvfe-h6yyplpjn8tJ2fcGhQw0nG3g_cVaNFVWs1uLamJNxiCr5YwzPuS9AOQdpNu4DazzYo0rW4TA9lkhDp_d9LUaEVvRfH-itZHA" alt="Usuario 4" class="w-10 h-10 rounded-lg object-cover ring-2 ring-white">
+                        </div>
+                        <span class="text-xs font-light text-md-on-surface-variant"><strong class="font-semibold text-md-on-surface">4.9 / 5.0</strong> en más de 8.400 reseñas verificadas</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <form onsubmit="handleNewsletterSubmit(event)" class="bg-md-surface-low rounded-xl border border-md-outline-variant p-6 space-y-3">
+                        <h3 class="font-display font-bold text-lg text-md-on-surface">Recibe preventas 24h antes</h3>
+                        <p class="text-xs font-light text-md-on-surface-variant">Entérate primero de nuevos festivales, conciertos y cupos con descuento en turismo.</p>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <input type="email" id="newsletterEmail" required placeholder="tu.correo@ejemplo.cl" class="flex-1 h-11 bg-md-surface border border-md-outline rounded-lg px-3.5 text-sm font-light text-md-on-surface focus:outline-none focus:border-md-primary focus:ring-2 focus:ring-md-primary/15">
+                            <button type="submit" class="m3-state h-11 px-5 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white font-display font-bold text-sm cursor-pointer shrink-0 shadow-m3-1">
+                                Suscribirme
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- M3 FOOTER -->
+    <footer class="relative z-10 bg-md-surface border-t border-md-outline-variant py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-md-primary text-white flex items-center justify-center">
+                        <span class="material-symbols-rounded text-[18px]">confirmation_number</span>
+                    </div>
+                    <span class="font-display font-extrabold text-lg text-md-primary">moment</span>
+                </div>
+                <p class="text-xs font-light text-md-on-surface-variant">Plataforma de entradas para conciertos, eventos y turismo · Material Design 3</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-md-on-surface-variant">
+                <a href="#cartelera" class="hover:text-md-primary transition-colors">Cartelera</a>
+                <a href="#fin-de-semana" class="hover:text-md-primary transition-colors">Este Finde</a>
+                <a href="#destinos" class="hover:text-md-primary transition-colors">Destinos</a>
+                <button onclick="openWalletDrawer()" class="hover:text-md-primary transition-colors cursor-pointer">Mis Entradas</button>
+                <span class="font-light">© 2026 Moment Tickets</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- M3 SIDE SHEET: RESERVA DE ENTRADAS / TURISMO                          -->
+    <!-- ===================================================================== -->
+    <div id="bookingBackdrop" class="fixed inset-0 bg-[#1D1426]/45 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity" onclick="closeBookingDrawer()"></div>
+
+    <aside id="bookingDrawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-md-surface-lowest z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-m3-4 border-l border-md-outline-variant">
+        <!-- Side Sheet Header -->
+        <div class="bg-md-surface px-6 py-4 border-b border-md-outline-variant flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <span class="material-symbols-rounded text-md-primary text-[22px]">confirmation_number</span>
+                <h3 id="drawerHeaderTitle" class="font-display font-bold text-lg text-md-on-surface">Configurar entradas</h3>
+            </div>
+            <button onclick="closeBookingDrawer()" class="m3-state w-9 h-9 rounded-lg hover:bg-md-surface-container flex items-center justify-center text-md-on-surface-variant cursor-pointer" aria-label="Cerrar">
+                <span class="material-symbols-rounded text-[22px]">close</span>
+            </button>
+        </div>
+
+        <div id="drawerBody" class="flex-1 overflow-y-auto p-6 space-y-5">
+            
+            <!-- STEP 1: SELECTION -->
+            <div id="stepSelection" class="space-y-5">
+                <!-- Live Ticket Summary Card -->
+                <div class="bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 overflow-hidden">
+                    <div class="h-28 relative overflow-hidden">
+                        <img id="liveTicketImg" src="" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1D1426]/90 via-[#2E1065]/45 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+                            <div>
+                                <span id="liveTicketCategory" class="px-2 py-0.5 rounded-sm bg-md-primary text-[10px] font-bold uppercase">FESTIVAL</span>
+                                <h4 id="liveTicketTitle" class="font-display font-extrabold text-lg leading-tight mt-1">Evento</h4>
+                            </div>
+                            <span id="liveTicketQtyBadge" class="font-display font-extrabold text-xl text-md-primary-container">01x</span>
+                        </div>
+                    </div>
+                    <div class="p-4 grid grid-cols-3 gap-3 bg-md-surface-low text-xs">
+                        <div>
+                            <span class="block font-light text-md-on-surface-variant">Fecha</span>
+                            <span id="liveTicketDate" class="font-semibold text-md-on-surface">Sáb 15 nov</span>
+                        </div>
+                        <div>
+                            <span class="block font-light text-md-on-surface-variant">Opción</span>
+                            <span id="liveTicketZone" class="font-semibold text-md-primary truncate block">General</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block font-light text-md-on-surface-variant">Total</span>
+                            <span id="liveTicketTotal" class="font-display font-extrabold text-sm text-md-on-surface">$18.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tourism Flexible Date & Slot -->
+                <div id="tourismScheduleBox" class="hidden bg-md-surface rounded-xl border border-md-outline-variant p-4 space-y-3">
+                    <span class="block font-display font-bold text-sm text-md-on-surface">Fecha y turno de la experiencia</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-light text-md-on-surface-variant mb-1">Fecha</label>
+                            <input type="date" id="tourDateInput" value="2026-12-20" onchange="updateLiveTicketUI()" class="w-full h-10 bg-md-surface-low border border-md-outline rounded-lg px-3 text-sm text-md-on-surface focus:outline-none focus:border-md-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-light text-md-on-surface-variant mb-1">Turno</label>
+                            <select id="tourSlotSelect" onchange="updateLiveTicketUI()" class="w-full h-10 bg-md-surface-low border border-md-outline rounded-lg px-3 text-sm text-md-on-surface focus:outline-none focus:border-md-primary cursor-pointer">
+                                <option value="Mañana · 09:00 hrs">Mañana · 09:00 hrs</option>
+                                <option value="Tarde · 15:00 hrs">Tarde · 15:00 hrs</option>
+                                <option value="Atardecer · 18:30 hrs">Atardecer · 18:30 hrs</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone Selector -->
+                <div class="space-y-2.5">
+                    <span class="block font-display font-bold text-sm text-md-on-surface">1. Selecciona tu entrada o modalidad</span>
+                    <div id="zoneOptionsContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="bg-md-surface rounded-xl border border-md-outline-variant p-4 flex items-center justify-between">
+                    <div>
+                        <span class="block font-display font-bold text-sm text-md-on-surface">2. Cantidad</span>
+                        <span class="text-xs font-light text-md-on-surface-variant">Máximo 6 tickets por compra</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateQuantity(-1)" class="m3-state w-9 h-9 rounded-lg bg-md-surface-container text-md-on-surface font-bold text-lg flex items-center justify-center cursor-pointer">−</button>
+                        <span id="qtyDisplay" class="font-display font-extrabold text-lg w-7 text-center text-md-on-surface">1</span>
+                        <button onclick="updateQuantity(1)" class="m3-state w-9 h-9 rounded-lg bg-md-primary-container text-md-primary font-bold text-lg flex items-center justify-center cursor-pointer">+</button>
+                    </div>
+                </div>
+
+                <!-- Buyer Details -->
+                <div class="bg-md-surface rounded-xl border border-md-outline-variant p-4 space-y-3">
+                    <span class="block font-display font-bold text-sm text-md-on-surface">3. Datos del titular</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-light text-md-on-surface-variant mb-1">Nombre completo</label>
+                            <input type="text" id="buyerName" value="Camila Valdés" class="w-full h-10 bg-md-surface-low border border-md-outline rounded-lg px-3 text-sm text-md-on-surface focus:bg-md-surface focus:outline-none focus:border-md-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-light text-md-on-surface-variant mb-1">Correo electrónico</label>
+                            <input type="email" id="buyerEmail" value="camila.valdes@correo.cl" class="w-full h-10 bg-md-surface-low border border-md-outline rounded-lg px-3 text-sm text-md-on-surface focus:bg-md-surface focus:outline-none focus:border-md-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="bg-md-surface rounded-xl border border-md-outline-variant p-4 space-y-2 text-sm">
+                    <div class="flex justify-between font-light text-md-on-surface-variant">
+                        <span id="summaryLineLabel">1 × General</span>
+                        <span id="summarySubtotal" class="font-medium text-md-on-surface">$18.000</span>
+                    </div>
+                    <div class="flex justify-between font-light text-md-on-surface-variant">
+                        <span>Cargo por servicio</span>
+                        <span class="font-semibold text-md-on-emerald">$0 (Sin comisión)</span>
+                    </div>
+                    <div class="border-t border-md-outline-variant pt-2.5 flex justify-between items-center">
+                        <span class="font-display font-bold text-md-on-surface">Total a pagar</span>
+                        <span id="summaryGrandTotal" class="font-display font-extrabold text-xl text-md-primary">$18.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: CONFIRMATION -->
+            <div id="stepConfirmation" class="hidden space-y-5">
+                <div class="bg-md-emerald-container text-md-on-emerald rounded-xl p-4 flex items-center gap-3">
+                    <span class="material-symbols-rounded text-[26px] icon-filled">check_circle</span>
+                    <div>
+                        <span class="block text-xs font-semibold uppercase">Reserva confirmada</span>
+                        <h4 class="font-display font-bold text-lg leading-tight">¡Tus entradas digitales están listas!</h4>
+                    </div>
+                </div>
+
+                <div class="bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-2 overflow-hidden">
+                    <div class="bg-md-primary text-white p-5">
+                        <span id="confCategory" class="px-2 py-0.5 rounded-sm bg-white/20 text-[10px] font-bold uppercase">FESTIVAL</span>
+                        <h4 id="confTitle" class="font-display font-extrabold text-2xl mt-1.5">NEON MATRIX FESTIVAL</h4>
+                        <p id="confDateVenue" class="text-xs font-light text-white/85 mt-1">Sáb 15 nov · Espacio Riesco</p>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                        <div class="sm:col-span-5 flex flex-col items-center bg-md-surface-low rounded-xl p-3 border border-md-outline-variant">
+                            <div id="generatedQrContainer" class="w-36 h-36 bg-white p-2 rounded-lg"></div>
+                            <span id="confOrderCode" class="font-display font-bold text-xs text-md-on-surface mt-2">#MT-84920</span>
+                        </div>
+                        <div class="sm:col-span-7 space-y-2.5 text-sm">
+                            <div>
+                                <span class="block text-xs font-light text-md-on-surface-variant">Titular</span>
+                                <span id="confBuyerName" class="font-semibold text-md-on-surface">Camila Valdés</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <span class="block text-xs font-light text-md-on-surface-variant">Opción</span>
+                                    <span id="confZone" class="font-semibold text-md-primary">General</span>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-light text-md-on-surface-variant">Cantidad</span>
+                                    <span id="confQty" class="font-semibold text-md-on-surface">1 Pase</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-light text-md-on-surface-variant">Total pagado</span>
+                                <span id="confTotal" class="font-display font-extrabold text-lg text-md-on-surface">$18.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-md-surface-low border-t border-md-outline-variant flex items-center justify-between">
+                        <span class="text-xs font-light text-md-on-surface-variant">Guardado en Mis Entradas</span>
+                        <button onclick="copyOrderCode()" class="m3-state inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-md-surface border border-md-outline text-xs font-semibold text-md-on-surface cursor-pointer">
+                            <span class="material-symbols-rounded text-[16px] text-md-primary">content_copy</span>
+                            Copiar código
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="openWalletDrawer()" class="m3-state flex-1 h-11 rounded-lg bg-md-primary text-white font-display font-bold text-sm cursor-pointer shadow-m3-1">
+                        Ver Mis Entradas
+                    </button>
+                    <button onclick="closeBookingDrawer()" class="m3-state flex-1 h-11 rounded-lg bg-md-surface border border-md-outline text-md-on-surface font-semibold text-sm cursor-pointer">
+                        Seguir explorando
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="drawerFooter" class="bg-md-surface p-5 border-t border-md-outline-variant shrink-0">
+            <button onclick="confirmPurchase()" class="m3-state w-full h-12 px-5 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white font-display font-bold text-base shadow-m3-2 flex items-center justify-between cursor-pointer transition-colors">
+                <span>Confirmar y generar QR</span>
+                <span id="footerBtnTotal" class="bg-white/20 px-3 py-1 rounded-sm text-sm font-bold">$18.000</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- M3 SIDE SHEET: MIS ENTRADAS                                           -->
+    <!-- ===================================================================== -->
+    <div id="walletBackdrop" class="fixed inset-0 bg-[#1D1426]/45 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity" onclick="closeWalletDrawer()"></div>
+
+    <aside id="walletDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-md-surface-lowest z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-m3-4 border-l border-md-outline-variant">
+        <div class="bg-md-surface px-6 py-4 border-b border-md-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="material-symbols-rounded text-md-primary text-[22px]">wallet</span>
+                <h3 class="font-display font-bold text-lg text-md-on-surface">Mis entradas</h3>
+            </div>
+            <button onclick="closeWalletDrawer()" class="m3-state w-9 h-9 rounded-lg hover:bg-md-surface-container flex items-center justify-center text-md-on-surface-variant cursor-pointer">
+                <span class="material-symbols-rounded text-[22px]">close</span>
+            </button>
+        </div>
+        <div id="walletListContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </aside>
+
+    <!-- M3 DIALOG: MODO PUERTA (QR PANTALLA COMPLETA) -->
+    <div id="gateModal" class="fixed inset-0 bg-[#1D1426]/75 backdrop-blur-xs z-[60] hidden items-center justify-center p-4" onclick="closeGateMode()">
+        <div class="bg-md-surface rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-m3-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-2 border-b border-md-outline-variant">
+                <span class="text-xs font-semibold uppercase tracking-wider text-md-primary">Modo Puerta · Alto Contraste</span>
+                <button onclick="closeGateMode()" class="w-8 h-8 rounded-lg hover:bg-md-surface-container flex items-center justify-center cursor-pointer">
+                    <span class="material-symbols-rounded text-[20px] text-md-on-surface-variant">close</span>
+                </button>
+            </div>
+            <div>
+                <h4 id="gateTitle" class="font-display font-extrabold text-xl text-md-on-surface">Evento</h4>
+                <p id="gateMeta" class="text-xs font-light text-md-on-surface-variant mt-1">Fecha · Zona</p>
+            </div>
+            <div id="gateQrBox" class="w-56 h-56 mx-auto bg-white p-3 border border-md-outline rounded-xl shadow-m3-1"></div>
+            <div class="bg-md-primary-container text-md-on-primary-container rounded-lg py-2 px-3">
+                <span id="gateCode" class="font-display font-extrabold text-sm tracking-widest">#MT-40912</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- M3 SNACKBAR -->
+    <div id="m3Snackbar" class="fixed bottom-5 left-5 z-[70] bg-[#1D1426] text-white px-4 py-3 rounded-lg shadow-m3-3 text-sm font-light flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-250 pointer-events-none">
+        <span class="material-symbols-rounded text-[18px] text-md-primary-container">check_circle</span>
+        <span id="snackbarText">Acción completada</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA FRONT-END (SIN BACKEND, CON LOCALSTORAGE)                      -->
+    <!-- ===================================================================== -->
+    <script>
+        const EVENTS_DATA = [
+            {
+                id: 'evt-neon',
+                title: 'NEON MATRIX FESTIVAL 2026',
+                subtitle: 'Electrónica, visuales 360° y 3 escenarios simultáneos.',
+                category: 'Festival',
+                isTourism: false,
+                date: 'Sáb 15 nov',
+                time: '22:00 hrs',
+                city: 'Santiago',
+                venue: 'Espacio Riesco, Huechuraba',
+                statusBadge: 'Últimas entradas',
+                statusStyle: 'bg-md-error-container text-md-on-error',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAVSl_wbv1ki80y12ZmteWDCXQfm1-rFHvtUfwBdnplPbU0Xxsx0-EVtcQDQJGjGogxJFDCoxfxy_XVZzAmvopyO0bNJyMgR4UJYnEGJUN7QOzWWKAd-FK8qGpmpH8X8mpTMSzyhVyFqyZKZU3coS29xIBZ7DhcwSV7fVz-4yzz8ILPoqV4BHyOHjKxutfihKtejz-D6ueYlOQIZQX1m1kVhs0Yu9tgyd-al4VkDYqwKAwr0vmkAUgwEw',
+                zones: [
+                    { id: 'gen', name: 'General Fase 2', desc: 'Acceso a los 3 escenarios principales.', price: 18000, available: 32 },
+                    { id: 'vip', name: 'VIP Stage Deck', desc: 'Tarima elevada con barra dedicada y baños preferentes.', price: 42000, available: 11 }
+                ]
+            },
+            {
+                id: 'evt-sub',
+                title: 'Club Subterráneo Nights',
+                subtitle: 'Sesión house y disco con invitados internacionales.',
+                category: 'Fiesta',
+                isTourism: false,
+                date: 'Hoy',
+                time: '23:00 hrs',
+                city: 'Santiago',
+                venue: 'Paseo Orrego Luco, Providencia',
+                statusBadge: 'Quedan 14',
+                statusStyle: 'bg-md-error-container text-md-on-error',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAB1OpTaJAmy0Zd-g-q77kmr_rYyaxuQ9iFruKg05uWKNnYruNBc6EOMfHIBUjHJkekoz_aCFCo72P9_4Pc33lq3yi6MBCXBepb942JOvglJXBUhQHZQ7am0atgSH5aEsFcE4Q1AjveiO5SaCSQJBMJacKG8jTIG_eU1igsXa45Hj9NP72XJOSmExzilSlfTaJ8nFw-5fFs5r7rkVZsd2JpSfsru2tXK4VCAfUfg4-H66nmdcnkUgEYAA',
+                zones: [
+                    { id: 'gen', name: 'Entrada General', desc: 'Acceso pista principal toda la noche.', price: 8000, available: 14 },
+                    { id: 'cover', name: 'Entrada + 2 Covers', desc: 'Ingreso preferente con 2 consumos incluidos.', price: 16000, available: 9 }
+                ]
+            },
+            {
+                id: 'evt-metronomo',
+                title: 'Techno Room @ Metrónomo',
+                subtitle: 'Sonido envolvente, estroboscópicas y live modular.',
+                category: 'Fiesta',
+                isTourism: false,
+                date: 'Hoy',
+                time: '23:30 hrs',
+                city: 'Santiago',
+                venue: 'Sala Metrónomo, Recoleta',
+                statusBadge: 'Lista activa',
+                statusStyle: 'bg-md-emerald-container text-md-on-emerald',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBnaOVBKzeiQyRV0sYJDfmNdsrUlJhvGFgepaN6hWwSW41dQt1RWDhY3wuzSlu3XZ1-_KqRO-dClHykAZMFy7-5OeWFL9Bi5GSNu0ZN3OimqexomOiezk8y1BjC60HwXBBZcLjNSBCEvbBdVtVshzTx-6K0kYWGHNBEgR4wgtbAiEthFsD78HzVl7-l46ZfcW1l3r87WH2NkGpwUXWVAROniIkvXSkp88zZeN9i5RAjl3DV5j7bsB4ymg',
+                zones: [
+                    { id: 'prev', name: 'Preventa 2', desc: 'Ingreso garantizado hasta las 01:30 hrs.', price: 12000, available: 40 },
+                    { id: 'vip', name: 'Balcón VIP', desc: 'Vista aérea a cabina y barra rápida.', price: 24000, available: 10 }
+                ]
+            },
+            {
+                id: 'evt-clan',
+                title: 'Sesiones Bellavista @ El Clan',
+                subtitle: 'Bandas indie y rock alternativo en formato íntimo.',
+                category: 'Concierto',
+                isTourism: false,
+                date: 'Hoy',
+                time: '21:00 hrs',
+                city: 'Santiago',
+                venue: 'Bombero Núñez, Bellavista',
+                statusBadge: 'En vivo hoy',
+                statusStyle: 'bg-md-primary-container text-md-on-primary-container',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDbCybswi3d5diiB2BexM0aVOpjUKdpREQ5v2FkmGhjqgemFJwbTUgr5v7gc_9xh8tZJ_NLsj4eFO0NEUsRr0yqagLIjYvNEzzgU9dULzkccPIEIlfzv_heIdvYDhJaaGOIY8j1E0NzLTdsXNTNswH4oGhHkS5n0ls2MVtg1GRoy9xgpD79VAKEdS1e5nmc_8v3N5HjlGqGRFjTYmJDCzd4RIMH_W_5ilYilDksKproL3NyV00WKYURvQ',
+                zones: [
+                    { id: 'gen', name: 'Entrada Puerta', desc: 'Acceso a concierto + fiesta post-show.', price: 7000, available: 28 }
+                ]
+            },
+            {
+                id: 'evt-indie',
+                title: 'Valpo Indie Sunset Live',
+                subtitle: 'Guitarras en vivo al atardecer frente a la bahía.',
+                category: 'Concierto',
+                isTourism: false,
+                date: 'Vie 21 nov',
+                time: '19:30 hrs',
+                city: 'Valparaíso',
+                venue: 'Parque Cultural, Cerro Cárcel',
+                statusBadge: 'Preventa',
+                statusStyle: 'bg-md-amber-container text-md-on-amber',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuASYWtcgjwnpgko9-Uook4RzeADxa8G_bHEJL417BJUuY2cWlpusYwbeL3WqezrdyoGZJ25AYoUd2gZoWmJKlfv-HtEwxWL-cHo1PSGB5zlBWO-EnaNtHJvcIU9JvtX8RWWT_E5SUQ48_stIwDkx9-gN5Ua-49e0nzmtmJ-M_o_FNKFBLSns1eE7dCJ4HQdrc8yyi55x5qLinOPliMYaPuOE0uTP_RizUOaTRIBpa165rwvilVPCfk5ew',
+                zones: [
+                    { id: 'gen', name: 'Explanada General', desc: 'Acceso libre al anfiteatro abierto.', price: 14000, available: 55 },
+                    { id: 'vip', name: 'Terraza Mirador', desc: 'Sector preferencial con vista al puerto.', price: 28000, available: 16 }
+                ]
+            },
+            {
+                id: 'evt-beer',
+                title: 'Ruta Cervecera & Food Park',
+                subtitle: 'Degustación de cervecerías artesanales y música en vivo.',
+                category: 'Turismo',
+                isTourism: true,
+                date: 'Fecha flexible',
+                time: '12:00 - 21:00',
+                city: 'Santiago',
+                venue: 'Parque Padre Hurtado, La Reina',
+                statusBadge: 'Fecha flexible',
+                statusStyle: 'bg-md-emerald-container text-md-on-emerald',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCb_xvQBBZl17pB_hrD3psulSACbFaqdmHOjbU4FVp_GdEptkqfWuHsG_NwXjQVt0_nR2d-yqUnwroutyUyDALBg3V25CQnzUjiUgxwPFjwTh1CGiRdQ8kLjmn_1d7PCn1QrLYVNvjkdl9kp2IVh3cyXGkEPL_PBieAGpyAn46hDCRZnN3jwWlUWZBLk0MYphnuRIUItAsSdUO-vjV62fYMj5chEVxI07LTdXRkVDOhj3Upnp6nYxCUsQ',
+                zones: [
+                    { id: 'vaso', name: 'Pase + Vaso Conmemorativo', desc: 'Incluye 3 degustaciones de cervecerías locales.', price: 9500, available: 85 },
+                    { id: 'full', name: 'Full Tasting Experience', desc: '6 degustaciones + maridaje guiado por maestro cervecero.', price: 19500, available: 24 }
+                ]
+            },
+            {
+                id: 'evt-puerto',
+                title: 'Escapada Lagos & Sunset Music',
+                subtitle: 'Recorrido panorámico por Puerto Varas + sesión acústica al atardecer.',
+                category: 'Turismo',
+                isTourism: true,
+                date: 'Fecha flexible',
+                time: 'Turnos diarios',
+                city: 'Puerto Varas',
+                venue: 'Costanera & Muelle Petrohué',
+                statusBadge: 'Turismo Sur',
+                statusStyle: 'bg-md-emerald-container text-md-on-emerald',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAXWBvkeOLG4O-6tGc84xJsJj5aFqSfeoGDn9dpYWgvvOefY6WusHfRdzwNALScheDigrSWDURWfTIfA262Uc7Zu8-ZH0hQt0Ytu1BfA1JODidEBlKND_9socBOwbKOBVdf1LIKuTUjrdELSlC5fpfOlKXhdpDw2i6hJrbZunK59DITpA0klrzY47-KolW_3kz9mmf5MiT_scJIpuhZOBVgrwM_qFWS-zX7GRq6MX3P8Lxbs5N383Xa1A',
+                zones: [
+                    { id: 'tour', name: 'Pase Navegación & Mirador', desc: 'Traslado guiado y entrada a parque.', price: 36000, available: 22 },
+                    { id: 'vip', name: 'Experiencia Full Day', desc: 'Incluye navegación, almuerzo sureño y sesión sunset.', price: 59000, available: 10 }
+                ]
+            },
+            {
+                id: 'evt-atacama',
+                title: 'Astroturismo & Desierto Nocturno',
+                subtitle: 'Atardecer en Valle de la Luna y observación con telescopios.',
+                category: 'Turismo',
+                isTourism: true,
+                date: 'Fecha flexible',
+                time: '17:00 - 22:30',
+                city: 'San Pedro de Atacama',
+                venue: 'Salida Plaza de San Pedro',
+                statusBadge: 'Top Viajeros',
+                statusStyle: 'bg-md-amber-container text-md-on-amber',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBGsbmBK-_HuS4EAoMkwTAyM3E7mr_neOeKpn-GCj7HrjeGgsso3J72LXaHEDX3D74HSlPBvjz6xz3NIGgapETEBGQGxb9LIZOcMs38SVi_wzMeFk-vnx5WaNxN82MYshLZDm2JHnk3lAdzjIK-fwZdJgDVFRQX77h0FeP6t5F-NBSD43gurRNKB0Yct-WV7DbF5OuZLHW7bY82CfWU6ld_2v-bvbTfhNC_DhrTrbNRm6BROu3IcM9u9A',
+                zones: [
+                    { id: 'std', name: 'Tour Valle + Estrellas', desc: 'Transporte, guía astronómico y astrofotografía.', price: 48000, available: 15 },
+                    { id: 'priv', name: 'Sesión Privada (x2)', desc: 'Telescopio dedicado y cóctel bajo las estrellas.', price: 98000, available: 4 }
+                ]
+            },
+            // Extra events referenced by Bento section
+            {
+                id: 'evt-sundance',
+                title: 'Sundance Sunset Open-Air',
+                subtitle: '10 horas de electrónica al aire libre en Club Hípico.',
+                category: 'Festival',
+                isTourism: false,
+                date: 'Sáb 15 nov',
+                time: '16:00 hrs',
+                city: 'Santiago',
+                venue: 'Club Hípico, Santiago Centro',
+                statusBadge: 'Preventa 1',
+                statusStyle: 'bg-md-amber-container text-md-on-amber',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6tC2hgCVMO_JwWu3lgneQ24sZAHr3rbJnUAut7Nf0l4wWXjYoqNztDJdSaLHzA9COnHroiqNI7bPXCVdT7YtUQ2yIfNqiGREIo-KzXDBlpd_zxfcJU5WKpaAZqsNO_wANkyX997YJHpLNjwj6sTM4srUW0MNQgsenK_REsdCG0OBe2_1xYsrUxfM2Z8olv9O4JJrelYLPR7WHBJgSP-5zsI8ao-r53ybN-KppzmBxNhuKy43KqsN2AA',
+                zones: [
+                    { id: 'gen', name: 'Jardín General', desc: 'Acceso completo a los 2 escenarios.', price: 15000, available: 60 },
+                    { id: 'vip', name: 'VIP Sunset Terrace', desc: 'Zona sombra, barra de autor y baños VIP.', price: 32000, available: 18 }
+                ]
+            },
+            {
+                id: 'evt-copano',
+                title: 'Fabrizio Copano: Solo en Santiago',
+                subtitle: 'Nuevo espectáculo de comedia en Teatro Nescafé.',
+                category: 'Stand-up',
+                isTourism: false,
+                date: 'Dom 16 nov',
+                time: '20:00 hrs',
+                city: 'Santiago',
+                venue: 'Teatro Nescafé de las Artes',
+                statusBadge: 'Últimas filas',
+                statusStyle: 'bg-md-primary-container text-md-on-primary-container',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBlEr1R2PA9K-2HsqzGuCjhEh5DtLiSoTk6dg-Hj4svZoCrzdFZ55ODgn4Luyy9xJROorDBObynhO2ct9fp0ILGi3txDnn95n4nnFrRM4GMep1-rsdOMKRryhNyJPmN5nxK4_NV2rXfyVM9zQ72Mh7lczaqpa8ox1RwQxPONNL-c8n2-woge2xkKweIX4sJgLUmQKvfo3CR6uHCwO5W11i5eP5ETTZNTuTXfQZalrX8deTSVk1v2bENTg',
+                zones: [
+                    { id: 'alta', name: 'Platea Alta', desc: 'Butaca numerada con vista panorámica.', price: 14000, available: 24 },
+                    { id: 'baja', name: 'Platea Baja Preferencial', desc: 'Primeras filas frente al escenario.', price: 26000, available: 8 }
+                ]
+            },
+            {
+                id: 'evt-trap',
+                title: 'Trap & NeoPerreo Fest Vol. 4',
+                subtitle: 'Noche urbana con artistas invitados en Teatro Caupolicán.',
+                category: 'Fiesta',
+                isTourism: false,
+                date: 'Vie 14 nov',
+                time: '22:00 hrs',
+                city: 'Santiago',
+                venue: 'Teatro Caupolicán, Santiago',
+                statusBadge: 'Alta demanda',
+                statusStyle: 'bg-md-error-container text-md-on-error',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDY4AO1r1Twz91fkS8LfbaF-84jacd8_mVgle_oPHV_iZy7vddr81VDPXKmmo-SpEwOP5DffguGzpgSUrBpYdu9AXbPxsafth-_64BSQAy3v30HYp9_G1m_aH1ecLtrZDIXQw4U91vDJlJuIrr5-gAksG1hPpe6hELy-pA4tXC7uniSDcLUJJe_34lyyJt-B7V-R7A0ZlPSUzOtLZvKiWnKeNJUHRf6SLJ2I8u1GJkI3LMZ89VG86iXsg',
+                zones: [
+                    { id: 'cancha', name: 'Cancha General', desc: 'Acceso a pista central.', price: 11000, available: 45 },
+                    { id: 'palco', name: 'Palco VIP', desc: 'Sector elevado con vista frontal.', price: 25000, available: 12 }
+                ]
+            }
+        ];
+
+        const HERO_SLIDES = [
+            {
+                eventId: 'evt-neon',
+                category: 'Festival',
+                status: 'Últimas entradas · Fase 2',
+                title: 'NEON MATRIX FESTIVAL 2026',
+                subtitle: 'Producción inmersiva con 3 escenarios, visuales láser 360° y referentes globales de la electrónica en vivo.',
+                date: 'Sáb 15 nov · 22:00 hrs',
+                venue: 'Espacio Riesco, Huechuraba',
+                price: 'Desde $18.000 CLP',
+                image: EVENTS_DATA[0].image
+            },
+            {
+                eventId: 'evt-indie',
+                category: 'Concierto',
+                status: 'Preventa activa',
+                title: 'VALPO INDIE SUNSET LIVE',
+                subtitle: 'Una tarde de guitarras y sintetizadores frente a la bahía de Valparaíso con bandas invitadas.',
+                date: 'Vie 21 nov · 19:30 hrs',
+                venue: 'Parque Cultural, Valparaíso',
+                price: 'Desde $14.000 CLP',
+                image: EVENTS_DATA[4].image
+            },
+            {
+                eventId: 'evt-atacama',
+                category: 'Turismo',
+                status: 'Fecha flexible · Top viajeros',
+                title: 'ASTROTURISMO EN ATACAMA',
+                subtitle: 'Vive el atardecer en el Valle de la Luna y observa el cielo más despejado del mundo con guías expertos.',
+                date: 'Salidas diarias · 17:00 hrs',
+                venue: 'San Pedro de Atacama',
+                price: 'Desde $48.000 CLP',
+                image: EVENTS_DATA[7].image
+            }
+        ];
+
+        // App State
+        let activeHeroIndex = 0;
+        let currentCategory = 'Todos';
+        let currentCity = 'Todas';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let onlyFavorites = false;
+        let activeEvent = null;
+        let selectedZone = null;
+        let ticketQty = 1;
+        let lastOrderCode = '';
+
+        const DEFAULT_TICKETS = [
+            {
+                orderCode: 'MT-40912',
+                eventTitle: 'NEON MATRIX FESTIVAL 2026',
+                category: 'Festival',
+                date: 'Sáb 15 nov',
+                venue: 'Espacio Riesco, Santiago',
+                zoneName: 'General Fase 2',
+                qty: 1,
+                total: 18000,
+                buyerName: 'Camila Valdés'
+            }
+        ];
+
+        let myPurchasedTickets = JSON.parse(localStorage.getItem('moment_m3_tickets') || 'null') || DEFAULT_TICKETS;
+        let favoriteIds = JSON.parse(localStorage.getItem('moment_m3_favs') || '[]');
+
+        const saveState = () => {
+            localStorage.setItem('moment_m3_tickets', JSON.stringify(myPurchasedTickets));
+            localStorage.setItem('moment_m3_favs', JSON.stringify(favoriteIds));
+        };
+
+        const formatCLP = (n) => '$' + n.toLocaleString('es-CL');
+
+        // Snackbar helper
+        let snackbarTimer;
+        function showSnackbar(msg) {
+            const el = document.getElementById('m3Snackbar');
+            document.getElementById('snackbarText').textContent = msg;
+            el.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(snackbarTimer);
+            snackbarTimer = setTimeout(() => {
+                el.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Hero Carousel
+        function renderHeroSlide() {
+            const slide = HERO_SLIDES[activeHeroIndex];
+            document.getElementById('heroBgImage').style.backgroundImage = `url('${slide.image}')`;
+            document.getElementById('heroTagCategory').innerHTML = `<span class="material-symbols-rounded text-[15px]">${slide.category === 'Turismo' ? 'explore' : 'festival'}</span> ${slide.category}`;
+            document.getElementById('heroTagStatus').textContent = slide.status;
+            document.getElementById('heroTitle').textContent = slide.title;
+            document.getElementById('heroSubtitle').textContent = slide.subtitle;
+            document.getElementById('heroDate').textContent = slide.date;
+            document.getElementById('heroVenue').textContent = slide.venue;
+            document.getElementById('heroPrice').textContent = slide.price;
+            document.getElementById('heroCounter').textContent = `0${activeHeroIndex + 1} / 0${HERO_SLIDES.length}`;
+            document.getElementById('heroProgressBar').style.width = `${((activeHeroIndex + 1) / HERO_SLIDES.length) * 100}%`;
+
+            document.getElementById('heroThumbs').innerHTML = HERO_SLIDES.map((s, idx) => `
+                <button onclick="setHeroSlide(${idx})" class="w-12 h-10 rounded-md overflow-hidden border-2 transition-all cursor-pointer ${idx === activeHeroIndex ? 'border-white scale-105 opacity-100' : 'border-white/30 opacity-60 hover:opacity-100'}">
+                    <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        function setHeroSlide(idx) {
+            activeHeroIndex = idx;
+            renderHeroSlide();
+        }
+
+        function changeHeroSlide(delta) {
+            activeHeroIndex = (activeHeroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
+            renderHeroSlide();
+        }
+
+        // Events Grid
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            // Show first 8 primary catalog items unless searching/filtering specifically
+            let filtered = EVENTS_DATA.filter(evt => {
+                const matchesCategory = currentCategory === 'Todos' || evt.category === currentCategory;
+                const matchesCity = currentCity === 'Todas' || evt.city === currentCity;
+                const matchesFav = !onlyFavorites || favoriteIds.includes(evt.id);
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    evt.title.toLowerCase().includes(q) ||
+                    evt.subtitle.toLowerCase().includes(q) ||
+                    evt.city.toLowerCase().includes(q) ||
+                    evt.venue.toLowerCase().includes(q) ||
+                    evt.category.toLowerCase().includes(q);
+                return matchesCategory && matchesCity && matchesFav && matchesSearch;
+            });
+
+            if (currentCategory === 'Todos' && currentCity === 'Todas' && !searchQuery && !onlyFavorites) {
+                filtered = filtered.slice(0, 8);
+            }
+
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => Math.min(...a.zones.map(z => z.price)) - Math.min(...b.zones.map(z => z.price)));
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => Math.min(...b.zones.map(z => z.price)) - Math.min(...a.zones.map(z => z.price)));
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(evt => {
+                const minPrice = Math.min(...evt.zones.map(z => z.price));
+                const isFav = favoriteIds.includes(evt.id);
+                return `
+                <article class="group bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 hover:shadow-m3-3 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden">
+                    <div class="relative h-44 overflow-hidden bg-md-surface-container">
+                        <img src="${evt.image}" alt="${evt.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1D1426]/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-sm bg-white/95 text-md-primary text-[11px] font-semibold shadow-m3-1">
+                            ${evt.category}
+                        </span>
+                        <button onclick="toggleFavorite('${evt.id}')" aria-label="Guardar favorito" class="m3-state absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 flex items-center justify-center shadow-m3-1 cursor-pointer">
+                            <span class="material-symbols-rounded text-[18px] ${isFav ? 'text-md-primary icon-filled' : 'text-md-on-surface-variant'}">favorite</span>
+                        </button>
+                        <span class="absolute bottom-3 left-3 px-2 py-0.5 rounded-sm ${evt.statusStyle} text-[11px] font-semibold">
+                            ${evt.statusBadge}
+                        </span>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1 text-xs font-medium text-md-primary">
+                                <span class="material-symbols-rounded text-[15px]">schedule</span>
+                                <span>${evt.date} · ${evt.time}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg leading-snug text-md-on-surface line-clamp-1 group-hover:text-md-primary transition-colors">
+                                ${evt.title}
+                            </h3>
+                            <p class="text-xs font-light text-md-on-surface-variant flex items-center gap-1 truncate">
+                                <span class="material-symbols-rounded text-[15px] shrink-0">location_on</span>
+                                <span class="truncate">${evt.venue}</span>
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-md-outline-variant flex items-center justify-between gap-2">
+                            <div>
+                                <span class="block text-[11px] font-light text-md-on-surface-variant">Desde</span>
+                                <span class="font-display font-extrabold text-base text-md-primary">${formatCLP(minPrice)}</span>
+                            </div>
+                            <button onclick="openBookingDrawer('${evt.id}')" class="m3-state h-9 px-3.5 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white text-xs font-semibold cursor-pointer shadow-m3-1 transition-colors">
+                                ${evt.isTourism ? 'Reservar' : 'Ver tickets'}
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Filters
+        document.querySelectorAll('.m3-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.m3-tab').forEach(t => {
+                    t.classList.remove('active', 'text-md-primary', 'font-semibold');
+                    t.classList.add('text-md-on-surface-variant', 'font-medium');
+                });
+                tab.classList.add('active', 'text-md-primary', 'font-semibold');
+                tab.classList.remove('text-md-on-surface-variant', 'font-medium');
+                currentCategory = tab.getAttribute('data-category');
+                renderEvents();
+            });
+        });
+
+        function syncCityFilter(val) {
+            currentCity = val;
+            const h = document.getElementById('cityFilterHeader');
+            const m = document.getElementById('cityFilterMobile');
+            if (h) h.value = val;
+            if (m) m.value = val;
+            renderEvents();
+        }
+
+        document.getElementById('sortFilter').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderEvents();
+        });
+
+        const handleSearch = (e) => {
+            searchQuery = e.target.value;
+            renderEvents();
+        };
+        document.getElementById('searchInput').addEventListener('input', handleSearch);
+        document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
+
+        function filterByDestination(cityName) {
+            syncCityFilter(cityName);
+            onlyFavorites = false;
+            document.getElementById('favModeBanner').classList.add('hidden');
+            document.getElementById('cartelera').scrollIntoView({ behavior: 'smooth' });
+            showSnackbar(`Filtrando experiencias en ${cityName}`);
+        }
+
+        function toggleFavorite(eventId) {
+            if (favoriteIds.includes(eventId)) {
+                favoriteIds = favoriteIds.filter(id => id !== eventId);
+                showSnackbar('Eliminado de tus guardados');
+            } else {
+                favoriteIds.push(eventId);
+                showSnackbar('Guardado en tus favoritos');
+            }
+            saveState();
+            updateBadges();
+            renderEvents();
+        }
+
+        function toggleFavoritesFilter() {
+            onlyFavorites = !onlyFavorites;
+            const banner = document.getElementById('favModeBanner');
+            if (onlyFavorites) {
+                banner.classList.remove('hidden');
+                document.getElementById('cartelera').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                banner.classList.add('hidden');
+            }
+            renderEvents();
+        }
+
+        function resetFilters() {
+            currentCategory = 'Todos';
+            currentSort = 'featured';
+            searchQuery = '';
+            onlyFavorites = false;
+            syncCityFilter('Todas');
+            document.getElementById('favModeBanner').classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('sortFilter').value = 'featured';
+            document.querySelectorAll('.m3-tab').forEach((t, i) => {
+                if (i === 0) {
+                    t.classList.add('active', 'text-md-primary', 'font-semibold');
+                    t.classList.remove('text-md-on-surface-variant', 'font-medium');
+                } else {
+                    t.classList.remove('active', 'text-md-primary', 'font-semibold');
+                    t.classList.add('text-md-on-surface-variant', 'font-medium');
+                }
+            });
+            renderEvents();
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            document.getElementById('newsletterEmail').value = '';
+            showSnackbar('¡Suscripción activada! Recibirás preventas 24h antes.');
+        }
+
+        // Booking Side Sheet
+        function openBookingDrawer(eventId) {
+            activeEvent = EVENTS_DATA.find(e => e.id === eventId) || EVENTS_DATA[0];
+            selectedZone = activeEvent.zones[0];
+            ticketQty = 1;
+
+            document.getElementById('stepSelection').classList.remove('hidden');
+            document.getElementById('stepConfirmation').classList.add('hidden');
+            document.getElementById('drawerFooter').classList.remove('hidden');
+            document.getElementById('drawerHeaderTitle').textContent = activeEvent.isTourism ? 'Reservar experiencia' : 'Configurar entradas';
+            document.getElementById('tourismScheduleBox').classList.toggle('hidden', !activeEvent.isTourism);
+
+            renderZoneOptions();
+            updateLiveTicketUI();
+
+            const backdrop = document.getElementById('bookingBackdrop');
+            const drawer = document.getElementById('bookingDrawer');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeBookingDrawer() {
+            const backdrop = document.getElementById('bookingBackdrop');
+            const drawer = document.getElementById('bookingDrawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function renderZoneOptions() {
+            const container = document.getElementById('zoneOptionsContainer');
+            container.innerHTML = activeEvent.zones.map(zone => {
+                const isSelected = selectedZone.id === zone.id;
+                return `
+                <button type="button" onclick="selectZone('${zone.id}')" class="m3-state w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${isSelected ? 'bg-md-primary-container border-md-primary shadow-m3-1' : 'bg-md-surface border-md-outline-variant hover:border-md-outline'}">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-display font-bold text-sm text-md-on-surface">${zone.name}</span>
+                            <span class="px-2 py-0.5 rounded-sm text-[10px] font-semibold ${isSelected ? 'bg-md-primary text-white' : 'bg-md-surface-container text-md-on-surface-variant'}">Quedan ${zone.available}</span>
+                        </div>
+                        <p class="text-xs font-light text-md-on-surface-variant">${zone.desc}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="block font-display font-extrabold text-base text-md-primary">${formatCLP(zone.price)}</span>
+                        <span class="text-[10px] font-light text-md-on-surface-variant">c/u</span>
+                    </div>
+                </button>
+                `;
+            }).join('');
+        }
+
+        function selectZone(zoneId) {
+            selectedZone = activeEvent.zones.find(z => z.id === zoneId);
+            renderZoneOptions();
+            updateLiveTicketUI();
+        }
+
+        function updateQuantity(delta) {
+            const next = ticketQty + delta;
+            if (next >= 1 && next <= 6) {
+                ticketQty = next;
+                updateLiveTicketUI();
+            }
+        }
+
+        function getFormattedDate() {
+            if (!activeEvent.isTourism) return activeEvent.date;
+            const raw = document.getElementById('tourDateInput').value;
+            if (!raw) return 'Fecha flexible';
+            const [y, m, d] = raw.split('-');
+            const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+            return `${d} ${months[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function updateLiveTicketUI() {
+            const subtotal = selectedZone.price * ticketQty;
+            document.getElementById('liveTicketImg').src = activeEvent.image;
+            document.getElementById('liveTicketCategory').textContent = activeEvent.category;
+            document.getElementById('liveTicketTitle').textContent = activeEvent.title;
+            document.getElementById('liveTicketQtyBadge').textContent = String(ticketQty).padStart(2, '0') + 'x';
+            document.getElementById('liveTicketDate').textContent = getFormattedDate();
+            document.getElementById('liveTicketZone').textContent = selectedZone.name;
+            document.getElementById('liveTicketTotal').textContent = formatCLP(subtotal);
+
+            document.getElementById('qtyDisplay').textContent = ticketQty;
+            document.getElementById('summaryLineLabel').textContent = `${ticketQty} × ${selectedZone.name}`;
+            document.getElementById('summarySubtotal').textContent = formatCLP(subtotal);
+            document.getElementById('summaryGrandTotal').textContent = formatCLP(subtotal);
+            document.getElementById('footerBtnTotal').textContent = formatCLP(subtotal);
+        }
+
+        function generateDeterministicQR(seedText) {
+            const size = 21;
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) {
+                hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+                hash |= 0;
+            }
+            let rects = '';
+            const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (isFinder(r, c)) continue;
+                    if (Math.abs(Math.sin(hash + r * 31 + c * 17)) > 0.48) {
+                        rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#2E1065"/>`;
+                    }
+                }
+            }
+            const finder = (x, y) => `
+                <rect x="${x}" y="${y}" width="7" height="7" fill="#2E1065"/>
+                <rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#FFFFFF"/>
+                <rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#6D28D9"/>
+            `;
+            return `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full"><rect width="${size}" height="${size}" fill="#FFFFFF"/>${finder(0,0)}${finder(size-7,0)}${finder(0,size-7)}${rects}</svg>`;
+        }
+
+        function confirmPurchase() {
+            const buyerName = document.getElementById('buyerName').value.trim() || 'Invitado Moment';
+            const total = selectedZone.price * ticketQty;
+            const finalDate = getFormattedDate();
+            lastOrderCode = `MT-${Math.floor(10000 + Math.random() * 90000)}`;
+
+            document.getElementById('confCategory').textContent = activeEvent.category;
+            document.getElementById('confTitle').textContent = activeEvent.title;
+            document.getElementById('confDateVenue').textContent = `${finalDate} · ${activeEvent.venue}`;
+            document.getElementById('confOrderCode').textContent = `#${lastOrderCode}`;
+            document.getElementById('confBuyerName').textContent = buyerName;
+            document.getElementById('confZone').textContent = selectedZone.name;
+            document.getElementById('confQty').textContent = `${ticketQty} ${ticketQty === 1 ? 'Pase' : 'Pases'}`;
+            document.getElementById('confTotal').textContent = formatCLP(total);
+            document.getElementById('generatedQrContainer').innerHTML = generateDeterministicQR(lastOrderCode + activeEvent.id);
+
+            myPurchasedTickets.unshift({
+                orderCode: lastOrderCode,
+                eventTitle: activeEvent.title,
+                category: activeEvent.category,
+                date: finalDate,
+                venue: activeEvent.venue,
+                zoneName: selectedZone.name,
+                qty: ticketQty,
+                total: total,
+                buyerName: buyerName
+            });
+
+            saveState();
+            updateBadges();
+
+            document.getElementById('stepSelection').classList.add('hidden');
+            document.getElementById('drawerFooter').classList.add('hidden');
+            document.getElementById('stepConfirmation').classList.remove('hidden');
+            document.getElementById('drawerHeaderTitle').textContent = 'Entrada emitida';
+            document.getElementById('drawerBody').scrollTop = 0;
+            showSnackbar('Entrada emitida y guardada en tu billetera');
+        }
+
+        async function copyOrderCode() {
+            try { await navigator.clipboard.writeText(lastOrderCode); } catch {}
+            showSnackbar(`Código ${lastOrderCode} copiado`);
+        }
+
+        function updateBadges() {
+            const totalPasses = myPurchasedTickets.reduce((acc, t) => acc + t.qty, 0);
+            document.getElementById('myTicketsBadge').textContent = totalPasses;
+            document.getElementById('favCountBadge').textContent = favoriteIds.length;
+        }
+
+        function openWalletDrawer() {
+            closeBookingDrawer();
+            renderWalletList();
+            const backdrop = document.getElementById('walletBackdrop');
+            const drawer = document.getElementById('walletDrawer');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeWalletDrawer() {
+            const backdrop = document.getElementById('walletBackdrop');
+            const drawer = document.getElementById('walletDrawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function renderWalletList() {
+            const container = document.getElementById('walletListContainer');
+            if (myPurchasedTickets.length === 0) {
+                container.innerHTML = `<p class="text-center font-light text-md-on-surface-variant py-12">Aún no tienes entradas guardadas.</p>`;
+                return;
+            }
+            container.innerHTML = myPurchasedTickets.map((t, idx) => `
+                <div class="bg-md-surface rounded-2xl border border-md-outline-variant shadow-m3-1 overflow-hidden">
+                    <div class="bg-md-primary-container px-4 py-2.5 flex items-center justify-between">
+                        <span class="font-display font-bold text-xs text-md-on-primary-container">#${t.orderCode}</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-md-primary text-white text-[11px] font-semibold">${t.qty}x ${t.zoneName}</span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between gap-4">
+                        <div class="space-y-1 min-w-0">
+                            <h4 class="font-display font-bold text-base text-md-on-surface truncate">${t.eventTitle}</h4>
+                            <p class="text-xs font-light text-md-on-surface-variant truncate">${t.date} · ${t.venue}</p>
+                            <p class="text-xs font-medium text-md-on-surface pt-0.5">${t.buyerName}</p>
+                            <button onclick="openGateMode(${idx})" class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-md-primary hover:underline cursor-pointer">
+                                <span class="material-symbols-rounded text-[15px]">fullscreen</span>
+                                Abrir Modo Puerta
+                            </button>
+                        </div>
+                        <div onclick="openGateMode(${idx})" class="w-18 h-18 p-1.5 bg-md-surface-low border border-md-outline rounded-lg shrink-0 cursor-pointer">
+                            ${generateDeterministicQR(t.orderCode)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openGateMode(idx) {
+            const t = myPurchasedTickets[idx];
+            if (!t) return;
+            document.getElementById('gateTitle').textContent = t.eventTitle;
+            document.getElementById('gateMeta').textContent = `${t.date} · ${t.qty}x ${t.zoneName}`;
+            document.getElementById('gateCode').textContent = `#${t.orderCode}`;
+            document.getElementById('gateQrBox').innerHTML = generateDeterministicQR(t.orderCode);
+            const modal = document.getElementById('gateModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGateMode() {
+            const modal = document.getElementById('gateModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBookingDrawer();
+                closeWalletDrawer();
+                closeGateMode();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeroSlide();
+            renderEvents();
+            updateBadges();
+        });
+    </script>
+</body>
+</html>
