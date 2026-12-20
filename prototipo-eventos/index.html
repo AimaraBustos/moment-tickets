@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>moment tickets — Original</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a href="#" class="brand" aria-label="Moment Tickets Inicio">
+          <span class="brand__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z" fill="url(#brandGrad)"/>
+              <circle cx="12" cy="9" r="2.8" fill="#070812"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F5C451"/>
+                  <stop offset="1" stop-color="#FF3E6C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <div class="brand__stack">
+            <span class="brand__text">moment</span>
+            <span class="brand__sub">tickets</span>
+          </div>
+        </a>
+
+        <button class="location-pill" id="cityBtn" type="button" title="Cambiar ubicación">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+          <span id="cityLabel">Santiago (RM)</span>
+        </button>
+      </div>
+
+      <div class="nav-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Busca eventos, artistas o lugares..." aria-label="Buscar eventos" />
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#cartelera" class="nav-link active">CARTELERA</a>
+        <a href="#cerca" class="nav-link">CERCA DE TI</a>
+        <button class="nav-link nav-link--btn nav-tickets-btn" id="openMyTicketsBtn" type="button">
+          MIS ENTRADAS
+          <span class="tickets-badge" id="ticketsBadge">2</span>
+        </button>
+        <button class="btn-signup" id="openSignupBtn" type="button">INGRESAR</button>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero__glow"></div>
+    <div class="container hero__inner">
+      <div class="hero__content" id="heroContent">
+        <span class="hero__tag" id="heroTag">FESTIVAL · ÚLTIMAS ENTRADAS</span>
+        <h1 class="hero__title" id="heroTitle">NEON MATRIX<br />FESTIVAL 2025</h1>
+
+        <div class="hero__stats-row">
+          <div class="hero__stat">
+            <span class="hero__stat-value" id="heroSpots">18</span>
+            <span class="hero__stat-label">Lugares disp.</span>
+          </div>
+          <div class="hero__divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-value hero__stat-value--accent" id="heroBooked">94%</span>
+            <span class="hero__stat-label">Reservado</span>
+          </div>
+          <button class="btn-hero-cta" id="heroBuyBtn">ASEGURAR TICKETS</button>
+        </div>
+
+        <div class="hero__meta">
+          <div class="hero__meta-row">
+            <span class="hero__meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span id="heroDate">Sáb 15 nov · 22:00 hrs</span>
+            </span>
+            <span class="hero__meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+              </svg>
+              <span id="heroPrice">Desde $18.000 CLP</span>
+            </span>
+          </div>
+          <p class="hero__venue" id="heroVenue">• Espacio Riesco, Huechuraba</p>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__image-wrap">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVSl_wbv1ki80y12ZmteWDCXQfm1-rFHvtUfwBdnplPbU0Xxsx0-EVtcQDQJGjGogxJFDCoxfxy_XVZzAmvopyO0bNJyMgR4UJYnEGJUN7QOzWWKAd-FK8qGpmpH8X8mpTMSzyhVyFqyZKZU3coS29xIBZ7DhcwSV7fVz-4yzz8ILPoqV4BHyOHjKxutfihKtejz-D6ueYlOQIZQX1m1kVhs0Yu9tgyd-al4VkDYqwKAwr0vmkAUgwEw" alt="Evento destacado en Moment" id="heroImage" />
+          <div class="hero__image-fade"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero__controls-wrap">
+      <div class="hero__dots" id="heroDots"></div>
+      <div class="hero__controls">
+        <button class="carousel-btn carousel-btn--prev" id="heroPrev" aria-label="Evento anterior">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="carousel-btn carousel-btn--next" id="heroNext" aria-label="Siguiente evento">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTELERA PRINCIPAL -->
+  <main class="events-section" id="cartelera">
+    <div class="container">
+      <div class="events-header">
+        <div class="events-header__text">
+          <h2 class="events-header__title">Cartelera en Chile</h2>
+          <p class="events-header__subtitle">Para salir hoy en Santiago, este fin de semana y tendencias nacionales.</p>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filtrar por momento">
+          <button class="pill active" data-filter="all" role="tab" aria-selected="true">TODOS</button>
+          <button class="pill" data-filter="today" role="tab" aria-selected="false">HOY EN SANTIAGO</button>
+          <button class="pill" data-filter="weekend" role="tab" aria-selected="false">FIN DE SEMANA</button>
+          <button class="pill" data-filter="popular" role="tab" aria-selected="false">POPULARES</button>
+        </div>
+      </div>
+
+      <!-- CATEGORÍAS -->
+      <div class="category-bar" id="categoryBar" aria-label="Explorar por categoría">
+        <button class="cat-chip active" data-category="all">Todos</button>
+        <button class="cat-chip" data-category="Discoteca">Discoteca</button>
+        <button class="cat-chip" data-category="Fiesta">Fiesta</button>
+        <button class="cat-chip" data-category="Festival">Festival</button>
+        <button class="cat-chip" data-category="Concierto">Concierto</button>
+        <button class="cat-chip" data-category="Stand-Up">Stand-Up</button>
+        <button class="cat-chip" data-category="Urbano">Urbano</button>
+        <button class="cat-chip" data-category="Gastronomía">Gastronomía</button>
+      </div>
+
+      <div class="events-grid" id="eventsGrid">
+        <!-- Renderizado dinámicamente por app.js -->
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        No encontramos eventos con ese criterio. Prueba limpiar el buscador o cambiar de categoría.
+      </p>
+
+      <!-- CERCA DE TI (GEOLOCALIZACIÓN PROVIDENCIA / BELLAVISTA / VITACURA) -->
+      <section class="nearby-section" id="cerca">
+        <div class="section-top">
+          <div>
+            <span class="section-eyebrow">GEOLOCALIZACIÓN ACTIVA · &lt; 5 KM</span>
+            <h2 class="section-heading">Eventos cerca de ti</h2>
+            <p class="section-sub">Mostrando experiencias en Providencia, Bellavista y Vitacura</p>
+          </div>
+          <span class="zone-badge">Providencia, RM</span>
+        </div>
+
+        <div class="nearby-grid" id="nearbyGrid">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+      <!-- PRÓXIMOS LANZAMIENTOS & PREVENTAS -->
+      <section class="presale-section">
+        <div class="section-top">
+          <div>
+            <span class="section-eyebrow">ACCESO ANTICIPADO</span>
+            <h2 class="section-heading">Próximos lanzamientos &amp; Preventas exclusivas</h2>
+          </div>
+        </div>
+
+        <div class="presale-grid">
+          <div class="presale-card">
+            <div class="presale-date">
+              <span>NOV</span>
+              <strong>18</strong>
+            </div>
+            <div class="presale-info">
+              <span class="presale-meta">ABRE EN 2 DÍAS · 11:00 AM</span>
+              <h4>KOLSCH @ Teatro Coliseo</h4>
+              <p>Preventa clientes BancoEstado y Moment Pass</p>
+            </div>
+            <button class="btn-remind" data-remind="kolsch">Recordar</button>
+          </div>
+
+          <div class="presale-card">
+            <div class="presale-date">
+              <span>NOV</span>
+              <strong>24</strong>
+            </div>
+            <div class="presale-info">
+              <span class="presale-meta presale-meta--gold">VENTA GENERAL PRÓXIMAMENTE</span>
+              <h4>Piknic Électronik Fecha #3</h4>
+              <p>Parque Alberto Hurtado · Venta Early Bird</p>
+            </div>
+            <button class="btn-remind" data-remind="piknic">Recordar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECOSISTEMA MOMENT & AMIGOS -->
+      <section class="community-banner">
+        <div class="community-banner__text">
+          <span class="hero__tag">COMUNIDAD &amp; NIGHTLIFE ECOSISTEMA</span>
+          <h3>Conéctate con tus amigos. <span>Descubre a qué fiestas van esta noche.</span></h3>
+          <p>
+            Sincroniza tus contactos en Moment App, comparte tickets al instante mediante RUT chileno y valida tu acceso sin filas.
+          </p>
+          <div class="community-actions">
+            <button class="btn-hero-cta" id="syncFriendsBtn" type="button">VINCULAR AMIGOS EN MOMENT</button>
+            <span class="rut-badge">✓ Validación segura con RUT</span>
+          </div>
+        </div>
+        <div class="community-card">
+          <div class="community-card__head">
+            <strong>Amigos asistiendo</strong>
+            <span>+4 hoy</span>
+          </div>
+          <div class="avatar-row">
+            <img class="avatar-dot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8eeNDERNilFsOWKt_qNe9O-COA-PCrmgWDj9RF_wQwlUQLMoey5heOd0ANFpwupOYvJdMs2TZR1A2ypDXHEURvhdxmIg9bY1c1ezhLNWp37_16-5GjzRqQ83SnpUTKRNzhxS_Ql8BcbkzLZgL426L_yUdgT1uQoAPQ8bwkE1TMau5GIrd_7DDTEEuzRI87gEgPfuWkfMH5JVWAUdQGJNSav2VJwqPyyvhLMTJRx-d7rBmIiqy7vQ6jg" alt="Amiga en Moment" />
+            <img class="avatar-dot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwwW0pW2PIGphYhjP4mIgGAmDle01jo4JCHHmeo-WrmZJBmHGKgfiBkiq7oEaOJgIApOgamudzDq-86nnAwbN-snxgbUmBSwL2rGiZnob3AqQPYYAat9ile1mN2IVyBclb69j5wkxt9FJceqO7FjX6pzIrnMoJEeb0m-Lj0FrRFBpFto4kKOBq7XHhOJ6hWd1QxvEnE-Zm3A4dEsdF95WRpSwDl-djPhvTDDzyjZlNFDgpGeooYq3luQ" alt="Amigo en Moment" />
+            <img class="avatar-dot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJFrHI8wcwi7bh9blT2btbHC_6UeHstukn0OM08KYFCKu8vc-cy_Zbg3j8RZ4kgSjzs2u3DdfruLYBz8207G4dShMgqh7iwVSH00pOR4EkQ2idMjCWpduDa7EFsFvhEHD_4x47RSoylOVdTghH2_-T4OqangN6d8grTmj5SA3_E1HeJPabGHQCvAP-RBoNAcy_C56SZL5IehV8m56AqhSXg6A8KbYSFVvF4AadiJeTdXWcrZKXx6DdMA" alt="Amiga en Moment" />
+            <img class="avatar-dot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCyfUbdgelsRuZWATV0B8QwqDPr_5bOoqdoMc3Ickof_2Cz4mOUASQ_JIp-Wz5oNVc-LI4QPwnZ3FmOGUMOlTm524tN80-RN-WNeuIZTI2ZFQ56wXehc8pkRjhT4EPLu2WKjCars_dhOUGK9b-9Vvfe-h6yyplpjn8tJ2fcGhQw0nG3g_cVaNFVWs1uLamJNxiCr5YwzPuS9AOQdpNu4DazzYo0rW4TA9lkhDp_d9LUaEVvRfH-itZHA" alt="Amigo en Moment" />
+          </div>
+          <p class="community-card__note">
+            <strong>Matías, Camila</strong> y 3 amigos ya tienen entrada para <em>NEON MATRIX FESTIVAL</em>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand__stack">
+          <span class="brand__text">moment</span>
+          <span class="brand__sub">tickets · Chile</span>
+        </div>
+        <p>La plataforma de tickets y experiencias en vivo para festivales, clubes y conciertos en Chile.</p>
+      </div>
+      <div class="footer__payments">
+        <span class="footer__label">Medios de pago seguros (CLP)</span>
+        <div class="pay-badges">
+          <span>Webpay Plus</span>
+          <span>Redcompra</span>
+          <span>Mercado Pago</span>
+          <span>Khipu</span>
+        </div>
+      </div>
+      <div class="footer__copy">
+        © 2025 Moment App Chile SpA. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: COMPRAR TICKETS -->
+  <div class="modal-backdrop" id="ticketModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+      <button class="modal__close" data-close="ticketModal" aria-label="Cerrar">&times;</button>
+
+      <div id="checkoutStep">
+        <div class="modal__event-banner">
+          <img src="" alt="" id="modalEventImg" />
+          <div class="modal__event-info">
+            <span class="modal__tag" id="modalEventTag">EN VIVO</span>
+            <h3 id="ticketModalTitle">Nombre del Evento</h3>
+            <p id="modalEventMeta">Fecha • Lugar</p>
+            <span class="modal__avail" id="modalEventAvail">14 tickets disponibles</span>
+          </div>
+        </div>
+
+        <div class="modal__section">
+          <label class="modal__label">Selecciona tu tipo de entrada</label>
+          <div class="tier-list" id="tierList"></div>
+        </div>
+
+        <div class="modal__row">
+          <div class="modal__qty-box">
+            <label class="modal__label">Cantidad</label>
+            <div class="qty-control">
+              <button type="button" id="qtyMinus" aria-label="Disminuir">−</button>
+              <span id="qtyValue">1</span>
+              <button type="button" id="qtyPlus" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+
+          <div class="modal__summary">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">\$18.000</span>
+            </div>
+            <div class="summary-line">
+              <span>Cargo por servicio (10%)</span>
+              <span id="summaryFee">\$1.800</span>
+            </div>
+            <div class="summary-line summary-line--total">
+              <span>Total CLP</span>
+              <span id="summaryTotal">\$19.800</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="checkoutForm" class="modal__form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="buyerName">Nombre y RUT</label>
+              <input type="text" id="buyerName" placeholder="Ej. Camila Rojas · 19.482.110-4" required />
+            </div>
+            <div class="form-field">
+              <label for="buyerEmail">Correo electrónico</label>
+              <input type="email" id="buyerEmail" placeholder="camila@ejemplo.cl" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="payMethod">Medio de pago</label>
+            <select id="payMethod">
+              <option value="Webpay Plus">Webpay Plus (Crédito / Débito)</option>
+              <option value="Redcompra">Redcompra</option>
+              <option value="Mercado Pago">Mercado Pago</option>
+              <option value="Khipu">Khipu (Transferencia)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-confirm-buy">PAGAR CON WEBPAY / CONFIRMAR</button>
+        </form>
+      </div>
+
+      <div id="successStep" class="success-step" hidden>
+        <div class="success-badge">✓</div>
+        <h3>¡Entrada confirmada!</h3>
+        <p class="success-sub">Enviamos tu pase digital a <strong id="confirmedEmail"></strong></p>
+
+        <div class="digital-ticket">
+          <div class="digital-ticket__left">
+            <span class="digital-ticket__code" id="ticketOrderCode">#MOM-8492</span>
+            <h4 id="ticketConfirmedEvent">NEON MATRIX FESTIVAL</h4>
+            <p id="ticketConfirmedMeta">Sáb 15 nov • Espacio Riesco</p>
+            <div class="digital-ticket__pill" id="ticketConfirmedTier">2 × Entrada General</div>
+          </div>
+          <div class="digital-ticket__qr" aria-label="Código QR de entrada">
+            <svg viewBox="0 0 100 100" width="84" height="84">
+              <rect width="100" height="100" rx="8" fill="#ffffff"/>
+              <path d="M12 12h24v24H12zm6 6v12h12V18zm46-6h24v24H64zm6 6v12h12V18zM12 64h24v24H12zm6 6v12h12V70z" fill="#0B0C1A"/>
+              <path d="M44 12h8v8h-8zm0 16h12v8H44zm-32 16h8v12h-8zm16 0h16v8H28zm24 0h8v16h-8zm16 0h20v8H68zm-24 20h12v8H44zm20 0h12v12H64zm16 12h8v12h-8zm-24 8h16v8H56z" fill="#0B0C1A"/>
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="btn-confirm-buy" data-close="ticketModal">LISTO, VER CARTELERA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPLORAR EVENTO -->
+  <div class="modal-backdrop" id="exploreModal" aria-hidden="true">
+    <div class="modal modal--explore" role="dialog" aria-modal="true" aria-labelledby="exploreModalTitle">
+      <button class="modal__close" data-close="exploreModal" aria-label="Cerrar">&times;</button>
+      <div class="explore-hero">
+        <img src="" alt="" id="exploreImg" />
+        <div class="explore-hero__overlay">
+          <span class="modal__tag" id="exploreTag">FESTIVAL</span>
+          <h3 id="exploreModalTitle">Nombre del Evento</h3>
+        </div>
+      </div>
+      <div class="explore-body">
+        <p class="explore-desc" id="exploreDesc"></p>
+        <div class="explore-details">
+          <div class="explore-detail-item">
+            <span>Fecha y Hora</span>
+            <strong id="exploreDateTime"></strong>
+          </div>
+          <div class="explore-detail-item">
+            <span>Recinto</span>
+            <strong id="exploreVenue"></strong>
+          </div>
+          <div class="explore-detail-item">
+            <span>Disponibilidad</span>
+            <strong id="exploreAvail"></strong>
+          </div>
+        </div>
+        <div class="explore-actions">
+          <button type="button" class="btn-confirm-buy" id="exploreToBuyBtn">ASEGURAR TICKETS AHORA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MIS ENTRADAS -->
+  <div class="modal-backdrop" id="myTicketsModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="myTicketsTitle">
+      <button class="modal__close" data-close="myTicketsModal" aria-label="Cerrar">&times;</button>
+      <h3 id="myTicketsTitle" style="margin-bottom: 6px;">Mis Entradas</h3>
+      <p class="info-modal-text">Presenta tu código QR en puerta junto a tu cédula de identidad.</p>
+      <div class="my-tickets-list" id="myTicketsList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTH -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal modal--compact" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close="infoModal" aria-label="Cerrar">&times;</button>
+      <h3 id="infoModalTitle">Ingresar a Moment</h3>
+      <p id="infoModalText" class="info-modal-text">Accede con tu cuenta para gestionar tus entradas y preventas en Chile.</p>
+      <form id="infoModalForm" class="modal__form">
+        <div class="form-field">
+          <label for="authEmail">Correo electrónico</label>
+          <input type="email" id="authEmail" placeholder="tu@correo.cl" required />
+        </div>
+        <div class="form-field">
+          <label for="authPass">Contraseña</label>
+          <input type="password" id="authPass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-confirm-buy">CONTINUAR</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

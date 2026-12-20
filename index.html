@@ -212,8 +212,8 @@
         <div class="absolute inset-0 m3-lateral-vignette"></div>
     </div>
 
-    <!-- M3 TOP APP BAR EN MORADO OSCURO -->
-    <header id="topAppBar" class="sticky top-0 z-30 bg-[#240B52]/90 backdrop-blur-xl border-b border-white/15 shadow-m3-3">
+    <!-- M3 TOP APP BAR FUSIONADA CON EL FONDO Y EL HERO -->
+    <header id="topAppBar" class="sticky top-0 z-30 bg-transparent border-b border-transparent transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="h-18 py-3.5 flex items-center justify-between gap-4">
                 
@@ -302,90 +302,90 @@
         </div>
     </header>
 
-    <!-- HOJA CENTRAL ELEVADA MATERIAL DESIGN 3 -->
-    <main class="w-full max-w-[1340px] mx-auto bg-md-surface-lowest m3-center-stage relative z-10">
+    <!-- 1. M3 HERO SHOWCASE FUSIONADO DIRECTAMENTE SOBRE EL FONDO DINÁMICO -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10">
+        <div class="relative rounded-2xl bg-[#1E0A42]/60 overflow-hidden shadow-m3-4 border border-white/15 backdrop-blur-xs">
+            <div class="relative min-h-[460px] md:min-h-[520px] w-full flex flex-col justify-end p-6 md:p-12">
+                <!-- Dynamic Background Image -->
+                <div id="heroBgImage" class="absolute inset-0 bg-cover bg-center transition-all duration-700"></div>
+                <!-- M3 Scrim fusionado con el tono del fondo -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E0A42]/95 via-[#2E1065]/55 to-[#2E1065]/25"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#1E0A42]/85 via-[#2E1065]/35 to-transparent hidden md:block"></div>
 
-        <!-- 1. M3 HERO SHOWCASE CAROUSEL -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-            <div class="relative rounded-2xl bg-md-on-primary-container overflow-hidden shadow-m3-3 border border-md-outline-variant">
-                <div class="relative min-h-[450px] md:min-h-[500px] w-full flex flex-col justify-end p-6 md:p-12">
-                    <!-- Dynamic Background Image -->
-                    <div id="heroBgImage" class="absolute inset-0 bg-cover bg-center transition-all duration-700"></div>
-                    <!-- M3 Scrim -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1D1426]/95 via-[#2E1065]/55 to-black/20"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-[#1D1426]/85 via-[#2E1065]/35 to-transparent hidden md:block"></div>
-
-                    <!-- Hero Content -->
-                    <div class="relative z-10 max-w-2xl space-y-4 text-white">
-                        <!-- Rectangular Badges (Cero pills) -->
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span id="heroTagCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-primary text-white text-xs font-semibold uppercase tracking-wider">
-                                <span class="material-symbols-rounded text-[15px]">festival</span>
-                                Festival
-                            </span>
-                            <span id="heroTagStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-amber-container text-md-on-amber text-xs font-semibold">
-                                Últimas entradas · Fase 2
-                            </span>
-                        </div>
-
-                        <h1 id="heroTitle" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-white">
-                            NEON MATRIX FESTIVAL 2026
-                        </h1>
-
-                        <p id="heroSubtitle" class="text-sm sm:text-base font-light text-white/85 max-w-xl leading-relaxed">
-                            Producción inmersiva con 3 escenarios, visuales láser 360° y los referentes globales de la electrónica en vivo.
-                        </p>
-
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-light text-white/90">
-                            <span class="inline-flex items-center gap-1.5 text-md-primary-container font-medium">
-                                <span class="material-symbols-rounded text-[18px]">calendar_month</span>
-                                <span id="heroDate">Sáb 15 nov · 22:00 hrs</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <span class="material-symbols-rounded text-[18px]">location_on</span>
-                                <span id="heroVenue">Espacio Riesco, Huechuraba</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 font-medium">
-                                <span class="material-symbols-rounded text-[18px]">confirmation_number</span>
-                                <span id="heroPrice">Desde $18.000 CLP</span>
-                            </span>
-                        </div>
-
-                        <!-- M3 Filled & Outlined Actions -->
-                        <div class="flex flex-wrap items-center gap-3 pt-2">
-                            <button id="heroCtaBtn" onclick="openBookingDrawer(HERO_SLIDES[activeHeroIndex].eventId)" class="m3-state h-12 px-7 rounded-lg bg-md-primary hover:bg-md-primary-hover text-white font-display font-bold text-base shadow-m3-2 flex items-center gap-2 cursor-pointer transition-colors">
-                                <span class="material-symbols-rounded text-[20px]">bolt</span>
-                                <span>Asegurar Tickets</span>
-                            </button>
-                            <a href="#cartelera" class="m3-state h-12 px-5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/25 font-medium text-sm flex items-center gap-2 transition-colors">
-                                <span class="material-symbols-rounded text-[19px]">explore</span>
-                                <span>Ver cartelera completa</span>
-                            </a>
-                        </div>
+                <!-- Hero Content -->
+                <div class="relative z-10 max-w-2xl space-y-4 text-white">
+                    <!-- Rectangular Badges (Cero pills) -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="heroTagCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-primary text-white text-xs font-semibold uppercase tracking-wider">
+                            <span class="material-symbols-rounded text-[15px]">festival</span>
+                            Festival
+                        </span>
+                        <span id="heroTagStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-md-amber-container text-md-on-amber text-xs font-semibold">
+                            Últimas entradas · Fase 2
+                        </span>
                     </div>
 
-                    <!-- M3 Carousel Footer: Linear Progress + Thumbnails -->
-                    <div class="relative z-10 w-full mt-8 pt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/15">
-                        <div class="flex items-center gap-3 w-full md:w-64">
-                            <div class="h-1 flex-1 bg-white/25 overflow-hidden">
-                                <div id="heroProgressBar" class="h-full bg-white transition-all duration-500" style="width: 33.3%;"></div>
-                            </div>
-                            <span id="heroCounter" class="text-xs font-medium text-white/85">01 / 03</span>
-                        </div>
+                    <h1 id="heroTitle" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-white">
+                        NEON MATRIX FESTIVAL 2026
+                    </h1>
 
-                        <div class="flex items-center gap-2.5">
-                            <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
-                                <span class="material-symbols-rounded text-[20px]">arrow_back</span>
-                            </button>
-                            <div id="heroThumbs" class="flex items-center gap-2"></div>
-                            <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
-                                <span class="material-symbols-rounded text-[20px]">arrow_forward</span>
-                            </button>
+                    <p id="heroSubtitle" class="text-sm sm:text-base font-light text-white/85 max-w-xl leading-relaxed">
+                        Producción inmersiva con 3 escenarios, visuales láser 360° y los referentes globales de la electrónica en vivo.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-light text-white/90">
+                        <span class="inline-flex items-center gap-1.5 text-md-primary-container font-medium">
+                            <span class="material-symbols-rounded text-[18px]">calendar_month</span>
+                            <span id="heroDate">Sáb 15 nov · 22:00 hrs</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="material-symbols-rounded text-[18px]">location_on</span>
+                            <span id="heroVenue">Espacio Riesco, Huechuraba</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 font-medium">
+                            <span class="material-symbols-rounded text-[18px]">confirmation_number</span>
+                            <span id="heroPrice">Desde $18.000 CLP</span>
+                        </span>
+                    </div>
+
+                    <!-- M3 Filled & Outlined Actions -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button id="heroCtaBtn" onclick="openBookingDrawer(HERO_SLIDES[activeHeroIndex].eventId)" class="m3-state h-12 px-7 rounded-lg bg-white hover:bg-md-primary-container text-md-on-primary-container font-display font-bold text-base shadow-m3-2 flex items-center gap-2 cursor-pointer transition-colors">
+                            <span class="material-symbols-rounded text-[20px] text-md-primary">bolt</span>
+                            <span>Asegurar Tickets</span>
+                        </button>
+                        <a href="#cartelera" class="m3-state h-12 px-5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/25 font-medium text-sm flex items-center gap-2 transition-colors">
+                            <span class="material-symbols-rounded text-[19px]">explore</span>
+                            <span>Ver cartelera completa</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- M3 Carousel Footer: Linear Progress + Thumbnails -->
+                <div class="relative z-10 w-full mt-8 pt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/15">
+                    <div class="flex items-center gap-3 w-full md:w-64">
+                        <div class="h-1 flex-1 bg-white/25 overflow-hidden">
+                            <div id="heroProgressBar" class="h-full bg-white transition-all duration-500" style="width: 33.3%;"></div>
                         </div>
+                        <span id="heroCounter" class="text-xs font-medium text-white/85">01 / 03</span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
+                            <span class="material-symbols-rounded text-[20px]">arrow_back</span>
+                        </button>
+                        <div id="heroThumbs" class="flex items-center gap-2"></div>
+                        <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="m3-state w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">
+                            <span class="material-symbols-rounded text-[20px]">arrow_forward</span>
+                        </button>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
+
+    <!-- HOJA CENTRAL ELEVADA MATERIAL DESIGN 3 -->
+    <main class="w-full max-w-[1340px] mx-auto bg-md-surface-lowest m3-center-stage rounded-t-3xl relative z-10 pt-4">
 
         <!-- 2. M3 PRIMARY TABS + CARTELERA DE EVENTOS -->
         <section id="cartelera" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -1705,6 +1705,18 @@
                 closeBookingDrawer();
                 closeWalletDrawer();
                 closeGateMode();
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('topAppBar');
+            if (!bar) return;
+            if (window.scrollY > 24) {
+                bar.classList.remove('bg-transparent', 'border-transparent');
+                bar.classList.add('bg-[#240B52]/85', 'backdrop-blur-xl', 'border-white/15', 'shadow-m3-3');
+            } else {
+                bar.classList.add('bg-transparent', 'border-transparent');
+                bar.classList.remove('bg-[#240B52]/85', 'backdrop-blur-xl', 'border-white/15', 'shadow-m3-3');
             }
         });
 
